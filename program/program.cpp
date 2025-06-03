@@ -1,13 +1,14 @@
+#include "../utils/utils.hpp"
 #include "program.hpp"
 
 #include <iostream>
 #include <fstream>
-#include <ctime>
 #include <cstdlib>
 #include <sstream>
 #include <iomanip>
 #include <cstdint>
 #include <queue>
+#include <string>
 
 using namespace std;
 
@@ -20,11 +21,11 @@ void Program::add () {
     string name;
     cout << "Please enter program name: ";
     getline(cin, name);
-    file << srand(time(0)) << "," << name << endl;
+    file << rand() << "," << name << endl;
 }
 
 void Program::edit () {
-    uint64_t id;
+    string id;
     string name;
 
     cout << "Please enter the program ID: ";
@@ -71,7 +72,7 @@ void Program::edit () {
 }
 
 void Program::delete_program () {
-    int id;
+    string id;
     cout << "Please enter program ID: ";
     getline(cin, id);
 
@@ -117,17 +118,19 @@ void Program::display () {
     cout << "Choose display method: " << endl;
     cout << "1) Display by ID\n2) Display All" << endl;
     cin >> input;
+    cin.ignore();
 
+    file.clear();
+    file.seekg(0);
+    string search;
+    queue <string> extract;
+
+    string id;
     switch (input) {
         case 1:
-            int id;
             cout << "Please enter program ID: ";
             getline(cin, id);
 
-            file.clear();
-            file.seekg(0);
-            string search;
-            queue <string> extract;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
@@ -141,10 +144,6 @@ void Program::display () {
             break;
 
         case 2:
-            file.clear();
-            file.seekg(0);
-            string search;
-            queue <string> extract;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Program ID: " << extract.front() << endl;

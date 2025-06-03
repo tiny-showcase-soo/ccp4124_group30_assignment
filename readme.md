@@ -1,0 +1,1 @@
+g++ main.cpp program/program.cpp subject/subject.cpp utils/utils.cpp -o main

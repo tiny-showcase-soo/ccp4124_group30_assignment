@@ -6,14 +6,14 @@
 using namespace std;
 
 int main () {
-    Subject* subject;
-    Program* program;
+    Program* program = new Program();
+    Subject* subject = new Subject();
 
     string nameDisplay;
-    int main_choice;
-    int sub_choice;
+    int main_choice = 0;
+    int sub_choice = 0;
 
-    while (choice != 3) { // temporary
+    while (main_choice != 3) { // temporary
         cout << "Please select a choice for configuration: " << endl;
         cout << "1) Program \n2) Subject \n3) Exit" << endl;
         cin >> main_choice;
@@ -29,11 +29,38 @@ int main () {
                 break;
         }
 
-        
+        if (nameDisplay.empty()) {
+            cout << "Invalid Input" << endl;
+            break;
+        }
 
-        cout << "Please select an action to take: " <<
+        cout << "Selection an action for " << nameDisplay << ": " << endl;
+        cout << "1) Add \n2)Edit \n3) Delete \n4) Display" << endl;
+        cin >> sub_choice;
 
+        if (main_choice == 1 && sub_choice == 1) {
+            program->add();
+        } else if (main_choice == 1 && sub_choice == 2) {
+            program->edit();
+        } else if (main_choice == 1 && sub_choice == 3) {
+            program->delete_program();
+        } else if (main_choice == 1 && sub_choice == 4) {
+            program->display();
+        } else if (main_choice == 2 && sub_choice == 1) {
+            subject->add();
+        } else if (main_choice == 2 && sub_choice == 2) {
+            subject->edit();
+        } else if (main_choice == 2 && sub_choice == 3) {
+            subject->delete_subject();
+        } else if (main_choice == 2 && sub_choice == 4) {
+            subject->display();
+        }
     }
+
+    cout << "Thank you for using the app" << endl;
+
+    delete program;
+    delete subject;
 
     system("pause");
     return 0;

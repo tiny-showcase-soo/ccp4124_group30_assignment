@@ -8,7 +8,7 @@ class Program {
     fstream temp;
     public:
         Program();
-        ~Program();
+        // ~Program();
         void add ();
         void edit ();
         void delete_program ();

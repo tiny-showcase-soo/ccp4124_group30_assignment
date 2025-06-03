@@ -1,11 +1,14 @@
+#include "../utils/utils.hpp"
 #include "subject.hpp"
 
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
-#include <ctime>
 #include <sstream>
 #include <iomanip>
+#include <cstdint>
+#include <queue>
+#include <string>
 
 Subject::Subject () {
     file.open("subject.txt", ios::in | ios::out | ios::app);
@@ -17,11 +20,11 @@ void Subject::add () {
     cout << "Please enter subject name: ";
     getline(cin, name);
 
-    file << srand(time(0)) << "," << name << endl;
+    file << rand() << "," << name << endl;
 }
 
 void Subject::edit () {
-    uint64_t id;
+    string id;
     string name;
 
     cout << "Please enter the subject ID: ";
@@ -68,7 +71,7 @@ void Subject::edit () {
 }
 
 void Subject::delete_subject () {
-    int id;
+    string id;
     cout << "Please enter subject ID: ";
     getline(cin, id);
 
@@ -114,17 +117,19 @@ void Subject::display () {
     cout << "Choose display method: " << endl;
     cout << "1) Display by ID\n2) Display All" << endl;
     cin >> input;
+    cin.ignore();
 
+    file.clear();
+    file.seekg(0);
+    string search;
+    queue <string> extract;
+
+    string id;
     switch (input) {
         case 1:
-            int id;
             cout << "Please enter subject ID: ";
             getline(cin, id);
 
-            file.clear();
-            file.seekg(0);
-            string search;
-            queue <string> extract;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
@@ -138,10 +143,6 @@ void Subject::display () {
             break;
 
         case 2:
-            file.clear();
-            file.seekg(0);
-            string search;
-            queue <string> extract;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
