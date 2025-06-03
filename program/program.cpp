@@ -9,19 +9,26 @@
 #include <cstdint>
 #include <queue>
 #include <string>
+#include <ctime>
 
 using namespace std;
 
 Program::Program () {
     file.open("program.txt", ios::in | ios::out | ios::app);
-    temp.open("temp.txt", ios::in | ios::out | ios::app);
+    temp.open("program_temp.txt", ios::in | ios::out | ios::app);
 }
 
 void Program::add () {
+    srand(time(0));
     string name;
+    int randomNumber = rand();
     cout << "Please enter program name: ";
     getline(cin, name);
-    file << rand() << "," << name << endl;
+    file << randomNumber << "," << name << endl;
+
+    cout << "Program Added!" << endl;
+    cout << setw(15) << left << "Program Name:" << name << endl;
+    cout << setw(15) << left << "Program ID:" << randomNumber << endl;
 }
 
 void Program::edit () {
@@ -65,10 +72,15 @@ void Program::edit () {
         temp.close();
 
         remove("program.txt");
-        rename("temp.txt", "program.txt");
+        rename("program_temp.txt", "program.txt");
+        remove("program_temp.txt");
 
         file.open("program.txt", ios::in | ios::out | ios::app);
-        temp.open("temp.txt", ios::in | ios::out | ios::app);
+        temp.open("program_temp.txt", ios::in | ios::out | ios::app);
+
+        cout << "Details successfully changed!" << endl;
+        cout << setw(15) << left << "Program Name:" << name << endl;
+        cout << setw(15) << left << "Program ID:" << id << endl;
 }
 
 void Program::delete_program () {
@@ -107,10 +119,12 @@ void Program::delete_program () {
         temp.close();
 
         remove("program.txt");
-        rename("temp.txt", "program.txt");
+        rename("program_temp.txt", "program.txt");
 
         file.open("program.txt", ios::in | ios::out | ios::app);
-        temp.open("temp.txt", ios::in | ios::out | ios::app);
+        temp.open("program_temp.txt", ios::in | ios::out | ios::app);
+
+        cout << "Program successfully deleted!" << endl;
 }
 
 void Program::display () {
@@ -134,13 +148,13 @@ void Program::display () {
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
-                    cout << "Program Found" << endl;
+                    cout << "Program Found!" << endl;
                     cout << setw(15) << left << "Program ID: " << extract.front() << endl;
                     cout << setw(15) << left << "Program Name: " << extract.back() << endl;
                     return;
                 }
             }   
-            cout << "Program not found." << endl;
+            cout << "Program not found!" << endl;
             break;
 
         case 2:
@@ -152,7 +166,7 @@ void Program::display () {
             break;
         
         default:
-            cout << "Unable to extract data" << endl;
+            cout << "Unable to extract data!" << endl;
             break;
     }
 }

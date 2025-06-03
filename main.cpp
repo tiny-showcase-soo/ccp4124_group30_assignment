@@ -35,8 +35,9 @@ int main () {
         }
 
         cout << "Selection an action for " << nameDisplay << ": " << endl;
-        cout << "1) Add \n2)Edit \n3) Delete \n4) Display" << endl;
+        cout << "1) Add \n2) Edit \n3) Delete \n4) Display" << endl;
         cin >> sub_choice;
+        cin.ignore();
 
         if (main_choice == 1 && sub_choice == 1) {
             program->add();

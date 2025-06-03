@@ -9,18 +9,25 @@
 #include <cstdint>
 #include <queue>
 #include <string>
+#include <ctime>
 
 Subject::Subject () {
     file.open("subject.txt", ios::in | ios::out | ios::app);
-    temp.open("temp.txt", ios::in | ios::out | ios::app);
+    temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
 }
 
 void Subject::add () {
+    srand(time(0));
     string name;
+    int randomNumber = rand();
     cout << "Please enter subject name: ";
     getline(cin, name);
 
-    file << rand() << "," << name << endl;
+    file << randomNumber << "," << name << endl;
+
+    cout << "Subject Added!" << endl;
+    cout << setw(15) << left << "Subject Name:" << name << endl;
+    cout << setw(15) << left << "Subject ID:" << randomNumber << endl;
 }
 
 void Subject::edit () {
@@ -64,10 +71,15 @@ void Subject::edit () {
         temp.close();
 
         remove("subject.txt");
-        rename("temp.txt", "subject.txt");
+        rename("subject_temp.txt", "subject.txt");
+        remove("subject_temp.txt");
 
         file.open("subject.txt", ios::in | ios::out | ios::app);
-        temp.open("temp.txt", ios::in | ios::out | ios::app);
+        temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
+
+        cout << "Details successfully changed!" << endl;
+        cout << setw(15) << left << "Subject Name:" << name << endl;
+        cout << setw(15) << left << "Subject ID:" << id << endl;
 }
 
 void Subject::delete_subject () {
@@ -106,10 +118,12 @@ void Subject::delete_subject () {
         temp.close();
 
         remove("subject.txt");
-        rename("temp.txt", "subject.txt");
+        rename("subject_temp.txt", "subject.txt");
 
         file.open("subject.txt", ios::in | ios::out | ios::app);
-        temp.open("temp.txt", ios::in | ios::out | ios::app);
+        temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
+
+        cout << "Subject successfully deleted!" << endl;
 }
 
 void Subject::display () {
@@ -133,13 +147,13 @@ void Subject::display () {
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
-                    cout << "Subject Found" << endl;
+                    cout << "Subject Found!" << endl;
                     cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
                     cout << setw(15) << left << "Subject Name: " << extract.back() << endl;
                     return;
                 }
             }   
-            cout << "Subject not found." << endl;
+            cout << "Subject not found!" << endl;
             break;
 
         case 2:
@@ -151,7 +165,7 @@ void Subject::display () {
             break;
         
         default:
-            cout << "Unable to extract data" << endl;
+            cout << "Unable to extract data!" << endl;
             break;
     }
 }
