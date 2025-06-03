@@ -1,8 +1,11 @@
 #pragma once
+#include <iostream>
 #include <fstream>
 
+using namespace std;
+
 class Student {
-    std::fstream file;
+    fstream file;
     public:
         Student ();
         ~Student ();
