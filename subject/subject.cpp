@@ -1,5 +1,12 @@
 #include "subject.hpp"
 
+#include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <ctime>
+#include <sstream>
+#include <iomanip>
+
 Subject::Subject () {
     file.open("subject.txt", ios::in | ios::out | ios::app);
     temp.open("temp.txt", ios::in | ios::out | ios::app);

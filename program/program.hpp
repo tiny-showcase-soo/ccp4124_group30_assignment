@@ -1,12 +1,5 @@
 #pragma once
-#include <iostream>
 #include <fstream>
-#include <ctime>
-#include <cstdlib>
-#include <sstream>
-#include <iomanip>
-#include <cstdint>
-#include <queue>
 
 using namespace std;
 

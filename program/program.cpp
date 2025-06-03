@@ -1,5 +1,16 @@
 #include "program.hpp"
 
+#include <iostream>
+#include <fstream>
+#include <ctime>
+#include <cstdlib>
+#include <sstream>
+#include <iomanip>
+#include <cstdint>
+#include <queue>
+
+using namespace std;
+
 Program::Program () {
     file.open("program.txt", ios::in | ios::out | ios::app);
     temp.open("temp.txt", ios::in | ios::out | ios::app);

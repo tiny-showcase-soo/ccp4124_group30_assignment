@@ -11,7 +11,7 @@ void Student::add () {
     getline(cin, name);
     cout << "Please enter student age: ";
     getline(cin, age);
-
+    
 }
 
 
