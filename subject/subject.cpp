@@ -22,12 +22,13 @@ void Subject::add () {
     int randomNumber = rand();
     cout << "Please enter subject name: ";
     getline(cin, name);
+    cout << endl;
 
     file << randomNumber << "," << name << endl;
 
-    cout << "Subject Added!" << endl;
+    cout << "Subject Added!" << endl << endl;
     cout << setw(15) << left << "Subject Name:" << name << endl;
-    cout << setw(15) << left << "Subject ID:" << randomNumber << endl;
+    cout << setw(15) << left << "Subject ID:" << randomNumber << endl << endl;
 }
 
 void Subject::edit () {
@@ -53,7 +54,7 @@ void Subject::edit () {
         }
     }
 
-    cout << "Program not found" << endl;
+    cout << "Program not found" << endl << endl;
     return;
 
     editGT:
@@ -77,9 +78,9 @@ void Subject::edit () {
         file.open("subject.txt", ios::in | ios::out | ios::app);
         temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
 
-        cout << "Details successfully changed!" << endl;
+        cout << "Details successfully changed!" << endl << endl;
         cout << setw(15) << left << "Subject Name:" << name << endl;
-        cout << setw(15) << left << "Subject ID:" << id << endl;
+        cout << setw(15) << left << "Subject ID:" << id << endl << endl;
 }
 
 void Subject::delete_subject () {
@@ -100,7 +101,7 @@ void Subject::delete_subject () {
         }
     }
 
-    cout << "Subject not found" << endl;
+    cout << "Subject not found" << endl << endl;
     return;
 
     deleteGT:
@@ -123,7 +124,7 @@ void Subject::delete_subject () {
         file.open("subject.txt", ios::in | ios::out | ios::app);
         temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
 
-        cout << "Subject successfully deleted!" << endl;
+        cout << "Subject successfully deleted!" << endl << endl;
 }
 
 void Subject::display () {
@@ -147,9 +148,9 @@ void Subject::display () {
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
-                    cout << "Subject Found!" << endl;
+                    cout << "Subject Found!" << endl << endl;
                     cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
-                    cout << setw(15) << left << "Subject Name: " << extract.back() << endl;
+                    cout << setw(15) << left << "Subject Name: " << extract.back() << endl << endl;
                     return;
                 }
             }   
@@ -160,12 +161,12 @@ void Subject::display () {
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
-                cout << setw(15) << left << "Subject Name: " << extract.back() << endl;
+                cout << setw(15) << left << "Subject Name: " << extract.back() << endl << endl;
             }
             break;
         
         default:
-            cout << "Unable to extract data!" << endl;
+            cout << "Unable to extract data!" << endl << endl;
             break;
     }
 }

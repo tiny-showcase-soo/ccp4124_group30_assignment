@@ -24,11 +24,12 @@ void Program::add () {
     int randomNumber = rand();
     cout << "Please enter program name: ";
     getline(cin, name);
+    cout << endl;
     file << randomNumber << "," << name << endl;
 
-    cout << "Program Added!" << endl;
+    cout << "Program Added!" << endl << endl;
     cout << setw(15) << left << "Program Name:" << name << endl;
-    cout << setw(15) << left << "Program ID:" << randomNumber << endl;
+    cout << setw(15) << left << "Program ID:" << randomNumber << endl << endl;
 }
 
 void Program::edit () {
@@ -54,7 +55,7 @@ void Program::edit () {
         }
     }
 
-    cout << "Program not found." << endl;
+    cout << "Program not found." << endl << endl;
     return;
 
     editGT:
@@ -78,9 +79,9 @@ void Program::edit () {
         file.open("program.txt", ios::in | ios::out | ios::app);
         temp.open("program_temp.txt", ios::in | ios::out | ios::app);
 
-        cout << "Details successfully changed!" << endl;
+        cout << "Details successfully changed!" << endl << endl;
         cout << setw(15) << left << "Program Name:" << name << endl;
-        cout << setw(15) << left << "Program ID:" << id << endl;
+        cout << setw(15) << left << "Program ID:" << id << endl << endl;
 }
 
 void Program::delete_program () {
@@ -101,7 +102,7 @@ void Program::delete_program () {
         }
     }
 
-    cout << "Program not found" << endl;
+    cout << "Program not found" << endl << endl;
     return;
 
     deleteGT:
@@ -124,7 +125,7 @@ void Program::delete_program () {
         file.open("program.txt", ios::in | ios::out | ios::app);
         temp.open("program_temp.txt", ios::in | ios::out | ios::app);
 
-        cout << "Program successfully deleted!" << endl;
+        cout << "Program successfully deleted!" << endl << endl;
 }
 
 void Program::display () {
@@ -148,9 +149,9 @@ void Program::display () {
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
-                    cout << "Program Found!" << endl;
+                    cout << "Program Found!" << endl << endl;
                     cout << setw(15) << left << "Program ID: " << extract.front() << endl;
-                    cout << setw(15) << left << "Program Name: " << extract.back() << endl;
+                    cout << setw(15) << left << "Program Name: " << extract.back() << endl << endl;
                     return;
                 }
             }   
@@ -161,12 +162,12 @@ void Program::display () {
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Program ID: " << extract.front() << endl;
-                cout << setw(15) << left << "Program Name: " << extract.back() << endl;
+                cout << setw(15) << left << "Program Name: " << extract.back() << endl << endl;
             }
             break;
         
         default:
-            cout << "Unable to extract data!" << endl;
+            cout << "Unable to extract data!" << endl << endl;
             break;
     }
 }

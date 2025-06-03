@@ -15,8 +15,13 @@ int main () {
 
     while (main_choice != 3) { // temporary
         cout << "Please select a choice for configuration: " << endl;
-        cout << "1) Program \n2) Subject \n3) Exit" << endl;
+        cout << "1) Program \n2) Subject \n3) Exit" << endl << endl;
         cin >> main_choice;
+        cout << endl;
+
+        if (main_choice == 3) {
+            break;
+        }
 
         switch (main_choice) {
             case 1:
@@ -35,8 +40,9 @@ int main () {
         }
 
         cout << "Selection an action for " << nameDisplay << ": " << endl;
-        cout << "1) Add \n2) Edit \n3) Delete \n4) Display" << endl;
+        cout << "1) Add \n2) Edit \n3) Delete \n4) Display" << endl << endl;
         cin >> sub_choice;
+        cout << endl;
         cin.ignore();
 
         if (main_choice == 1 && sub_choice == 1) {
@@ -58,7 +64,7 @@ int main () {
         }
     }
 
-    cout << "Thank you for using the app" << endl;
+    cout << "Thank you for using the app" << endl << endl;
 
     delete program;
     delete subject;
