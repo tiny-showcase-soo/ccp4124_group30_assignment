@@ -25,13 +25,12 @@ void Program::edit () {
     file.clear();
     file.seekg(0);
     string found;
-    queue <string> separate;
+    queue <string> extract;
     int index;
     while (getline(file, found)) {
-        separate = splitByComma(found);
-        if (separate.front() == id) {
+        extract = splitByComma(found);
+        if (extract.front() == id) {
             index = file.tellg();
-            file.seekg(index);
             goto editGT;
         }
     }
@@ -44,7 +43,7 @@ void Program::edit () {
         string replace;
         while (getline(file, replace)) {
             if (file.tellg() == index) {
-                temp << separate.front() << "," << name << endl;
+                temp << extract.front() << "," << name << endl;
             } else {
                 temp << replace << endl;
             }
