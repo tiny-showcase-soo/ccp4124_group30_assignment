@@ -13,12 +13,14 @@
 
 using namespace std;
 
-Program::Program () {
-    file.open("program.txt", ios::in | ios::out | ios::app);
-    temp.open("program_temp.txt", ios::in | ios::out | ios::app);
-}
+// Program::Program () {
+//     file.open("program.txt", ios::in | ios::out | ios::app);
+//     temp.open("program_temp.txt", ios::in | ios::out | ios::app);
+// }
 
 void Program::add () {
+    file.open("program.txt", ios::out | ios::app);
+
     srand(time(0));
     string name;
     int randomNumber = rand();
@@ -30,9 +32,14 @@ void Program::add () {
     cout << "Program Added!" << endl << endl;
     cout << setw(15) << left << "Program Name:" << name << endl;
     cout << setw(15) << left << "Program ID:" << randomNumber << endl << endl;
+
+    file.close();
 }
 
 void Program::edit () {
+    file.open("program.txt", ios::in);
+    temp.open("program_temp.txt", ios::out | ios::app);
+
     string id;
     string name;
 
@@ -76,15 +83,15 @@ void Program::edit () {
         rename("program_temp.txt", "program.txt");
         remove("program_temp.txt");
 
-        file.open("program.txt", ios::in | ios::out | ios::app);
-        temp.open("program_temp.txt", ios::in | ios::out | ios::app);
-
         cout << "Details successfully changed!" << endl << endl;
         cout << setw(15) << left << "Program Name:" << name << endl;
         cout << setw(15) << left << "Program ID:" << id << endl << endl;
 }
 
 void Program::delete_program () {
+    file.open("program.txt", ios::in);
+    temp.open("program_temp.txt", ios::out | ios::app);
+
     string id;
     cout << "Please enter program ID: ";
     getline(cin, id);
@@ -103,6 +110,8 @@ void Program::delete_program () {
     }
 
     cout << "Program not found" << endl << endl;
+    file.close();
+    temp.close();
     return;
 
     deleteGT:
@@ -122,13 +131,12 @@ void Program::delete_program () {
         remove("program.txt");
         rename("program_temp.txt", "program.txt");
 
-        file.open("program.txt", ios::in | ios::out | ios::app);
-        temp.open("program_temp.txt", ios::in | ios::out | ios::app);
-
         cout << "Program successfully deleted!" << endl << endl;
 }
 
 void Program::display () {
+    file.open("program.txt", ios::in);
+
     int input;
     cout << "Choose display method: " << endl;
     cout << "1) Display by ID\n2) Display All" << endl;
@@ -152,6 +160,7 @@ void Program::display () {
                     cout << "Program Found!" << endl << endl;
                     cout << setw(15) << left << "Program ID: " << extract.front() << endl;
                     cout << setw(15) << left << "Program Name: " << extract.back() << endl << endl;
+                    file.close();
                     return;
                 }
             }   
@@ -170,6 +179,8 @@ void Program::display () {
             cout << "Unable to extract data!" << endl << endl;
             break;
     }
+
+    file.close();
 }
 
 

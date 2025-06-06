@@ -7,7 +7,7 @@ class Program {
     fstream file;
     fstream temp;
     public:
-        Program();
+        // Program();
         // ~Program();
         void add ();
         void edit ();

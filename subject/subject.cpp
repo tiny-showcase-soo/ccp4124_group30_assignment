@@ -11,12 +11,14 @@
 #include <string>
 #include <ctime>
 
-Subject::Subject () {
-    file.open("subject.txt", ios::in | ios::out | ios::app);
-    temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
-}
+// Subject::Subject () {
+//     file.open("subject.txt", ios::in | ios::out | ios::app);
+//     temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
+// }
 
 void Subject::add () {
+    file.open("subject.txt", ios::out | ios::app);
+
     srand(time(0));
     string name;
     int randomNumber = rand();
@@ -29,9 +31,14 @@ void Subject::add () {
     cout << "Subject Added!" << endl << endl;
     cout << setw(15) << left << "Subject Name:" << name << endl;
     cout << setw(15) << left << "Subject ID:" << randomNumber << endl << endl;
+
+    file.close();
 }
 
 void Subject::edit () {
+    file.open("subject.txt", ios::in);
+    temp.open("subject_temp.txt", ios::out | ios::app);
+
     string id;
     string name;
 
@@ -75,15 +82,15 @@ void Subject::edit () {
         rename("subject_temp.txt", "subject.txt");
         remove("subject_temp.txt");
 
-        file.open("subject.txt", ios::in | ios::out | ios::app);
-        temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
-
         cout << "Details successfully changed!" << endl << endl;
         cout << setw(15) << left << "Subject Name:" << name << endl;
         cout << setw(15) << left << "Subject ID:" << id << endl << endl;
 }
 
 void Subject::delete_subject () {
+    file.open("subject.txt", ios::in);
+    temp.open("subject_temp.txt", ios::out | ios::app);
+
     string id;
     cout << "Please enter subject ID: ";
     getline(cin, id);
@@ -102,6 +109,8 @@ void Subject::delete_subject () {
     }
 
     cout << "Subject not found" << endl << endl;
+    file.close();
+    temp.close();
     return;
 
     deleteGT:
@@ -121,13 +130,12 @@ void Subject::delete_subject () {
         remove("subject.txt");
         rename("subject_temp.txt", "subject.txt");
 
-        file.open("subject.txt", ios::in | ios::out | ios::app);
-        temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
-
         cout << "Subject successfully deleted!" << endl << endl;
 }
 
 void Subject::display () {
+    file.open("subject.txt", ios::in);
+
     int input;
     cout << "Choose display method: " << endl;
     cout << "1) Display by ID\n2) Display All" << endl;
@@ -151,6 +159,7 @@ void Subject::display () {
                     cout << "Subject Found!" << endl << endl;
                     cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
                     cout << setw(15) << left << "Subject Name: " << extract.back() << endl << endl;
+                    file.close();
                     return;
                 }
             }   
@@ -169,6 +178,8 @@ void Subject::display () {
             cout << "Unable to extract data!" << endl << endl;
             break;
     }
+
+    file.close();
 }
 
 

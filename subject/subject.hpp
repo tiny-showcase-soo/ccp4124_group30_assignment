@@ -7,7 +7,7 @@ class Subject {
     fstream file;
     fstream temp;
     public:
-        Subject ();
+        // Subject ();
         // ~Subject ();
         void add ();
         void edit ();

@@ -1,1 +1,1 @@
-g++ main.cpp program/program.cpp subject/subject.cpp utils/utils.cpp -o main
+g++ main.cpp program/program.cpp subject/subject.cpp lecturer/lecturer.cpp utils/utils.cpp -o main
