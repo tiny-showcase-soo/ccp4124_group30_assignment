@@ -6,6 +6,7 @@ using namespace std;
 class Lecturer {
     fstream file;
     fstream temp;
+    fstream externalF;
     public:
         // Lecturer();
         // ~Lecturer();
