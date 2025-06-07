@@ -6,9 +6,12 @@ using namespace std;
 
 class Student {
     fstream file;
+    fstream temp;
+    fstream externalF1;
+    fstream externalF2;
     public:
-        Student ();
-        ~Student ();
+        // Student ();
+        // ~Student ();
         void add ();
         void edit ();
         void delete_student ();
