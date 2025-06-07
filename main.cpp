@@ -1,6 +1,7 @@
 #include "subject/subject.hpp"
 #include "program/program.hpp"
 #include "lecturer/lecturer.hpp"
+#include "faculty/faculty.hpp" // change
 
 #include <iostream>
 
@@ -9,19 +10,21 @@ using namespace std;
 int main () {
     Program* program = new Program();
     Subject* subject = new Subject();
-    Lecturer* lecturer = new Lecturer(); // change
+    Lecturer* lecturer = new Lecturer(); 
+    Faculty* faculty = new Faculty();
+    // change
 
     string nameDisplay;
     int main_choice = 0;
     int sub_choice = 0;
 
-    while (main_choice != 3) { // temporary
+    while (main_choice != 5) { // change
         cout << "Please select a choice for configuration: " << endl;
-        cout << "1) Program \n2) Subject \n3) Lecturer \n4) Exit" << endl << endl; //change
+        cout << "1) Program \n2) Subject \n3) Lecturer \n4) Faculty \n5) Exit" << endl << endl; //change
         cin >> main_choice;
         cout << endl;
 
-        if (main_choice == 4) { // change
+        if (main_choice == 5) { // change
             break;
         }
 
@@ -34,6 +37,9 @@ int main () {
                 break;
             case 3:
                 nameDisplay = "lecturers";
+                break;
+            case 4:
+                nameDisplay = "faculties";
                 break;
             default:
                 break;
@@ -74,6 +80,14 @@ int main () {
             lecturer->delete_lecturer();
         } else if (main_choice == 3 && sub_choice == 4) {
             lecturer->display();
+        } else if (main_choice == 4 && sub_choice == 1) {
+            faculty->add();
+        } else if (main_choice == 4 && sub_choice == 2) {
+            faculty->edit();
+        } else if (main_choice == 4 && sub_choice == 3) {
+            faculty->delete_faculty();
+        } else if (main_choice == 4 && sub_choice == 4) {
+            faculty->display();
         } // change
     }
 
