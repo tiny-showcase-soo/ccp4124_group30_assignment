@@ -18,13 +18,14 @@ void Lecturer::add() {
     externalF.open("subject.txt", ios::in);
 
     srand(time(0));
-    string name, subject, extract;
-    int choice, randomNumber = rand(), counter = 1;
+    int randomNumber = rand();
+    string subject, extract;
+    int choice, counter = 1;
     vector<string> storeSubject;
     queue<string> data;
 
     cout << "Enter lecturer name: ";
-    getline(cin, name);
+    getline(cin, name); // name is now inherited
 
     cout << "Select the lecturer's subject area:" << endl;
     while (getline(externalF, extract)) {
@@ -46,7 +47,8 @@ void Lecturer::add() {
     cin.ignore();
     subject = storeSubject[choice - 1];
 
-    file << randomNumber << "," << name << "," << subject << endl;
+    id = randomNumber; // id is now inherited
+    file << id << "," << name << "," << subject << endl;
     cout << "Lecturer record successfully added." << endl;
 
     file.close();
@@ -199,15 +201,21 @@ void Lecturer::display() {
             }
             break;
         }
-        case 2:
+        case 2: {
             cout << "All Lecturer Records:" << endl;
+            bool hasData = false;
             while (getline(file, reading)) {
                 data = splitByComma(reading);
                 cout << setw(15) << left << "Lecturer ID: " << data.front(); data.pop();
                 cout << setw(15) << left << "Lecturer Name: " << data.front(); data.pop();
                 cout << setw(15) << left << "Subject Area: " << data.front() << endl;
+                hasData = true;
+            }
+            if (!hasData) {
+                cout << "No lecturer records found." << endl;
             }
             break;
+        }
         default:
             cout << "Invalid selection." << endl;
             break;

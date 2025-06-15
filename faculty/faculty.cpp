@@ -236,15 +236,21 @@ void Faculty::display() {
             }
             break;
         }
-        case 2:
+        case 2: {
             cout << "All Faculty Records:" << endl;
+            bool hasData = false;
             while (getline(file, extract)) {
                 data = splitByComma(extract);
                 cout << setw(15) << left << "Faculty ID: " << data.front(); data.pop();
                 cout << setw(15) << left << "Faculty Name: " << data.front(); data.pop();
                 cout << setw(15) << left << "Dean: " << data.front() << endl;
+                hasData = true;
+            }
+            if (!hasData) {
+                cout << "No faculty records found." << endl;
             }
             break;
+        }
         default:
             cout << "Invalid selection." << endl;
             break;

@@ -174,14 +174,20 @@ void Program::display() {
             }
             break;
         }
-        case 2:
+        case 2: {
             cout << "All Program Records:" << endl;
+            bool hasData = false;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Program ID: " << extract.front() << endl;
                 cout << setw(15) << left << "Program Name: " << extract.back() << endl << endl;
+                hasData = true;
+            }
+            if (!hasData) {
+                cout << "No program records found." << endl;
             }
             break;
+        }
         default:
             cout << "Invalid selection." << endl << endl;
             break;

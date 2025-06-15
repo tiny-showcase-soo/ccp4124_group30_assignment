@@ -149,14 +149,20 @@ void Subject::display() {
             }
             break;
         }
-        case 2:
+        case 2: {
             cout << "All Subject Records:" << endl;
+            bool hasData = false;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
                 cout << setw(15) << left << "Subject Name: " << extract.back() << endl << endl;
+                hasData = true;
+            }
+            if (!hasData) {
+                cout << "No subject records found." << endl;
             }
             break;
+        }
         default:
             cout << "Invalid selection." << endl << endl;
             break;

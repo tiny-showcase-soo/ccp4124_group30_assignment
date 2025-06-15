@@ -18,8 +18,6 @@ void Student::add() {
     externalF1.open("faculty.txt", ios::in);
     externalF2.open("program.txt", ios::in);
 
-    int id;
-    string name;
     int age;
     string faculty;
     string program;
@@ -30,7 +28,7 @@ void Student::add() {
     vector<string> extracted1, extracted2;
 
     cout << "Enter student name: ";
-    getline(cin, name);
+    getline(cin, name); // name is now inherited
     cout << "Enter student age: ";
     cin >> age;
     cin.ignore();
@@ -43,6 +41,15 @@ void Student::add() {
         extracted1.push_back(data.front());
         counter++;
     }
+
+    if (extracted1.empty()) {
+        cout << "No faculties available to assign. Cannot add student." << endl;
+        file.close();
+        externalF1.close();
+        externalF2.close();
+        return;
+    }
+
     cout << "Enter your choice (number): ";
     cin >> choice;
     cin.ignore();
@@ -57,11 +64,21 @@ void Student::add() {
         extracted2.push_back(data.front());
         counter++;
     }
+
+    if (extracted2.empty()) {
+        cout << "No programs available to assign. Cannot add student." << endl;
+        file.close();
+        externalF1.close();
+        externalF2.close();
+        return;
+    }
+
     cout << "Enter your choice (number): ";
     cin >> choice;
     cin.ignore();
     program = extracted2[choice - 1];
 
+    id = rand(); // id is now inherited
     file << id << "," << name << "," << age << "," << faculty << "," << program << endl;
 
     file.close();
@@ -87,7 +104,6 @@ void Student::edit() {
     cin >> id;
     cin.ignore();
 
-    // Find the student and remember its position
     while (getline(file, extract)) {
         data = splitByComma(extract);
         if (stoi(data.front()) == id) {
@@ -318,8 +334,9 @@ void Student::display() {
             }
             break;
         }
-        case 2:
+        case 2: {
             cout << "All Student Records:" << endl;
+            bool hasData = false;
             while (getline(file, extract)) {
                 data = splitByComma(extract);
                 cout << setw(15) << left << "Student ID: " << data.front() << endl; data.pop();
@@ -327,8 +344,13 @@ void Student::display() {
                 cout << setw(15) << left << "Student Age: " << data.front() << endl; data.pop();
                 cout << setw(15) << left << "Student Faculty: " << data.front() << endl; data.pop();
                 cout << setw(15) << left << "Student Program: " << data.front() << endl; data.pop();
+                hasData = true;
+            }
+            if (!hasData) {
+                cout << "No student records found." << endl;
             }
             break;
+        }
         default:
             cout << "Invalid selection." << endl;
             break;
