@@ -11,171 +11,154 @@
 #include <string>
 #include <ctime>
 
-// Subject::Subject () {
-//     file.open("subject.txt", ios::in | ios::out | ios::app);
-//     temp.open("subject_temp.txt", ios::in | ios::out | ios::app);
-// }
+using namespace std;
 
-void Subject::add () {
+void Subject::add() {
     file.open("subject.txt", ios::out | ios::app);
 
     srand(time(0));
     string name;
     int randomNumber = rand();
-    cout << "Please enter subject name: ";
+    cout << "Enter subject name: ";
     getline(cin, name);
     cout << endl;
 
     file << randomNumber << "," << name << endl;
 
-    cout << "Subject Added!" << endl << endl;
+    cout << "Subject record successfully added." << endl << endl;
     cout << setw(15) << left << "Subject Name:" << name << endl;
     cout << setw(15) << left << "Subject ID:" << randomNumber << endl << endl;
 
     file.close();
 }
 
-void Subject::edit () {
+void Subject::edit() {
     file.open("subject.txt", ios::in);
     temp.open("subject_temp.txt", ios::out | ios::app);
 
-    string id;
-    string name;
+    string id, name, search;
+    queue<string> extract;
+    bool found = false;
 
-    cout << "Please enter the subject ID: ";
+    cout << "Enter the Subject ID to edit: ";
     getline(cin, id);
 
-    cout << "Please insert new program name: ";
+    cout << "Enter the new subject name: ";
     getline(cin, name);
 
     file.clear();
     file.seekg(0);
-    string search;
-    queue <string> extract;
-    int index;
+
     while (getline(file, search)) {
         extract = splitByComma(search);
         if (extract.front() == id) {
-            index = file.tellg();
-            goto editGT;
+            temp << extract.front() << "," << name << endl;
+            found = true;
+        } else {
+            temp << search << endl;
         }
     }
 
-    cout << "Program not found" << endl << endl;
-    return;
+    file.close();
+    temp.close();
 
-    editGT:
-        file.seekg(0);
-        string replace;
-        while (getline(file, replace)) {
-            if (file.tellg() == index) {
-                temp << extract.front() << "," << name << endl;
-            } else {
-                temp << replace << endl;
-            }
-        }
-
-        file.close();
-        temp.close();
-
+    if (found) {
         remove("subject.txt");
         rename("subject_temp.txt", "subject.txt");
         remove("subject_temp.txt");
 
-        cout << "Details successfully changed!" << endl << endl;
+        cout << "Subject record updated." << endl << endl;
         cout << setw(15) << left << "Subject Name:" << name << endl;
         cout << setw(15) << left << "Subject ID:" << id << endl << endl;
+    } else {
+        remove("subject_temp.txt");
+        cout << "Subject record not found." << endl << endl;
+    }
 }
 
-void Subject::delete_subject () {
+void Subject::delete_subject() {
     file.open("subject.txt", ios::in);
     temp.open("subject_temp.txt", ios::out | ios::app);
 
-    string id;
-    cout << "Please enter subject ID: ";
+    string id, search;
+    queue<string> extract;
+    bool found = false;
+
+    cout << "Enter the Subject ID to delete: ";
     getline(cin, id);
 
     file.clear();
     file.seekg(0);
-    queue <string> extract;
-    string search;
-    int index;
+
     while (getline(file, search)) {
         extract = splitByComma(search);
         if (extract.front() == id) {
-            index = file.tellg();
-            goto deleteGT;
+            found = true;
+            continue;
         }
+        temp << search << endl;
     }
 
-    cout << "Subject not found" << endl << endl;
     file.close();
     temp.close();
-    return;
 
-    deleteGT:
-        file.seekg(0);
-        string replace;
-        while (getline(file, replace)) {
-            if (file.tellg() == index) {
-                continue;
-            } else {
-                temp << replace << endl;
-            }
-        }
-
-        file.close();
-        temp.close();
-
+    if (found) {
         remove("subject.txt");
         rename("subject_temp.txt", "subject.txt");
-
-        cout << "Subject successfully deleted!" << endl << endl;
+        cout << "Subject record successfully deleted." << endl << endl;
+    } else {
+        remove("subject_temp.txt");
+        cout << "Subject record not found." << endl << endl;
+    }
 }
 
-void Subject::display () {
+void Subject::display() {
     file.open("subject.txt", ios::in);
 
     int input;
-    cout << "Choose display method: " << endl;
-    cout << "1) Display by ID\n2) Display All" << endl;
+    cout << "Select display option:" << endl;
+    cout << "  1) Display by Subject ID" << endl;
+    cout << "  2) Display All Subjects" << endl;
+    cout << "Enter your choice (number): ";
     cin >> input;
     cin.ignore();
 
     file.clear();
     file.seekg(0);
-    string search;
-    queue <string> extract;
+    string search, id;
+    queue<string> extract;
 
-    string id;
     switch (input) {
-        case 1:
-            cout << "Please enter subject ID: ";
+        case 1: {
+            cout << "Enter the Subject ID to display: ";
             getline(cin, id);
 
+            bool found = false;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
-                    cout << "Subject Found!" << endl << endl;
+                    cout << "Subject record found." << endl << endl;
                     cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
                     cout << setw(15) << left << "Subject Name: " << extract.back() << endl << endl;
-                    file.close();
-                    return;
+                    found = true;
+                    break;
                 }
-            }   
-            cout << "Subject not found!" << endl;
+            }
+            if (!found) {
+                cout << "Subject record not found." << endl;
+            }
             break;
-
+        }
         case 2:
+            cout << "All Subject Records:" << endl;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Subject ID: " << extract.front() << endl;
                 cout << setw(15) << left << "Subject Name: " << extract.back() << endl << endl;
             }
             break;
-        
         default:
-            cout << "Unable to extract data!" << endl << endl;
+            cout << "Invalid selection." << endl << endl;
             break;
     }
 

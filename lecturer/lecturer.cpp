@@ -13,163 +13,143 @@
 
 using namespace std;
 
-// Lecturer::Lecturer () {
-//     file.open("lecturer.txt", ios::in | ios::out | ios::app);
-//     temp.open("lecturer_temp.txt", ios::in | ios::out | ios::app);
-// }
-
-void Lecturer::add () {
-    // open file
+void Lecturer::add() {
     file.open("lecturer.txt", ios::out | ios::app);
     externalF.open("subject.txt", ios::in);
 
-    // randomise
     srand(time(0));
+    string name, subject, extract;
+    int choice, randomNumber = rand(), counter = 1;
+    vector<string> storeSubject;
+    queue<string> data;
 
-    // init var
-    string name;
-    int choice;
-    string subject;
-    int randomNumber = rand();
-
-    // prompt user
-    cout << "Please enter lecturer name: ";
+    cout << "Enter lecturer name: ";
     getline(cin, name);
 
-    cout << "Choose the lecturer's domain: " << endl;
-    string extract;
-    vector <string> storeSubject;
-    queue <string> data;
-    int counter = 1;
-    while (getline(externalF, extract)) 
-    {
+    cout << "Select the lecturer's subject area:" << endl;
+    while (getline(externalF, extract)) {
         data = splitByComma(extract);
-        cout << counter << ") " << data.back() << endl;
+        cout << "  " << counter << ") " << data.back() << endl;
         storeSubject.push_back(data.back());
         counter++;
     }
-    if (data.empty()) {
-        cout << "Sorry, there is no subject available." << endl;
+
+    if (storeSubject.empty()) {
+        cout << "No subjects available to assign." << endl;
         file.close();
         externalF.close();
         return;
     }
+
+    cout << "Enter your choice (number): ";
     cin >> choice;
     cin.ignore();
-
-    subject = storeSubject[choice-1];
+    subject = storeSubject[choice - 1];
 
     file << randomNumber << "," << name << "," << subject << endl;
-
-    cout << "Lecturer added!" << endl;
+    cout << "Lecturer record successfully added." << endl;
 
     file.close();
     externalF.close();
 }
 
-void Lecturer::edit () {
-    // open file
+void Lecturer::edit() {
     file.open("lecturer.txt", ios::in);
     temp.open("temp.txt", ios::out);
     externalF.open("subject.txt", ios::in);
 
-    // init var
     int id;
-    string name;
-    string subject;
-
-    // prompt user
-    cout << "Please enter the lecturer's ID: ";
+    cout << "Enter the Lecturer ID to edit: ";
     cin >> id;
     cin.ignore();
 
-    // search lecturer
-    string extract;
-    queue <string> data;
+    string extract, name, subject;
+    queue<string> data;
+    bool found = false;
+
     while (getline(file, extract)) {
         data = splitByComma(extract);
+        int current_id = stoi(data.front());
         data.pop();
         name = data.front();
         data.pop();
         subject = data.front();
-        if (stoi(data.front()) == id) {
-            int choice1;
-            int choice2;
-            string new_name;
-            string new_subject;
 
-            cout << "Please select which data to change: " << endl;
-            cout << "1) Change lecturer's name" << endl;
-            cout << "2) Change lecturer's domain" << endl;
+        if (current_id == id) {
+            int choice1;
+            cout << "Select the field to edit:" << endl;
+            cout << "  1) Lecturer Name" << endl;
+            cout << "  2) Subject Area" << endl;
+            cout << "Enter your choice (number): ";
             cin >> choice1;
             cin.ignore();
 
-            string extract2;
-            queue <string> data2;
-            int count = 1;
-            vector <string> storeSubject;
-            switch (choice1) {
-                case 1:
-                    cout << "Please enter new lecturer's name: ";
-                    cin >> new_name;
-                    cin.ignore();
-                    temp << id << "," << new_name << "," << subject << endl;
-                    break;
-                case 2:
-                    cout << "Please enter new lecturer's new domain: " << endl;
-                    while (getline(externalF, extract2)) {
-                        data2 = splitByComma(extract2);
-                        cout << count << ") " << data2.back() << endl;
-                        storeSubject.push_back(data2.back());
-                        count++;
-                    }
-                    cin >> choice2;
-                    new_subject = storeSubject[choice2-1];
-                    temp << id << "," << name << "," << new_subject << endl;
-                    break;
-                default:
-                    cout << "Invalid input." << endl;
-                    return;
+            if (choice1 == 1) {
+                string new_name;
+                cout << "Enter the new lecturer name: ";
+                getline(cin, new_name);
+                temp << id << "," << new_name << "," << subject << endl;
+            } else if (choice1 == 2) {
+                string extract2;
+                queue<string> data2;
+                int count = 1, choice2;
+                vector<string> storeSubject;
+                cout << "Select the new subject area from the list below:" << endl;
+                while (getline(externalF, extract2)) {
+                    data2 = splitByComma(extract2);
+                    cout << "  " << count << ") " << data2.back() << endl;
+                    storeSubject.push_back(data2.back());
+                    count++;
+                }
+                cout << "Enter your choice (number): ";
+                cin >> choice2;
+                cin.ignore();
+                string new_subject = storeSubject[choice2 - 1];
+                temp << id << "," << name << "," << new_subject << endl;
+            } else {
+                cout << "Invalid selection. Operation cancelled." << endl;
+                temp << id << "," << name << "," << subject << endl;
             }
-        } else if (stoi(data.front()) != id) {
-            temp << id << "," << name << "," << subject << endl;
+            found = true;
+        } else {
+            temp << current_id << "," << name << "," << subject << endl;
         }
     }
-    cout << "Lecturer's information edited" << endl;
+
+    if (found) {
+        cout << "Lecturer record updated." << endl;
+    } else {
+        cout << "Lecturer record not found." << endl;
+    }
+
     file.close();
     temp.close();
     externalF.close();
+
+    remove("lecturer.txt");
+    rename("temp.txt", "lecturer.txt");
 }
 
-void Lecturer::delete_lecturer () {
+void Lecturer::delete_lecturer() {
     file.open("lecturer.txt", ios::in);
     temp.open("temp.txt", ios::out);
-    
-    int id;
-    int index;
 
-    cout << "Please enter lecturer's ID: ";
+    int id;
+    cout << "Enter the Lecturer ID to delete: ";
     cin >> id;
     cin.ignore();
 
     string extract;
-    queue <string> data;
+    queue<string> data;
+    bool found = false;
+
     while (getline(file, extract)) {
         data = splitByComma(extract);
         if (stoi(data.front()) == id) {
-            index = file.tellg();
-            break;
-        }
-    }
-
-    file.clear();
-    file.seekg(0);
-    string extract2;
-    while (getline(file, extract2)) {
-        if (file.tellg() == index) {
+            found = true;
             continue;
         }
-        temp << extract2 << endl;
+        temp << extract << endl;
     }
 
     file.close();
@@ -178,49 +158,58 @@ void Lecturer::delete_lecturer () {
     remove("lecturer.txt");
     rename("temp.txt", "lecturer.txt");
 
-    cout << "Lecturer deleted" << endl;
+    if (found)
+        cout << "Lecturer record successfully deleted." << endl;
+    else
+        cout << "Lecturer record not found." << endl;
 }
 
-void Lecturer::display () {
+void Lecturer::display() {
     file.open("lecturer.txt", ios::in);
 
-    int choice;
-    int id;
-
-    cout << "Please select method of display: " << endl;
-    cout << "1) Display by ID\n2) Display All" << endl;
+    int choice, id;
+    cout << "Select display option:" << endl;
+    cout << "  1) Display by Lecturer ID" << endl;
+    cout << "  2) Display All Lecturers" << endl;
+    cout << "Enter your choice (number): ";
     cin >> choice;
     cin.ignore();
 
     string reading;
-    queue <string> data;
+    queue<string> data;
+
     switch (choice) {
-        case 1:
-            cout << "Please enter lecturer's ID: ";
+        case 1: {
+            cout << "Enter the Lecturer ID to display: ";
             cin >> id;
             cin.ignore();
+            bool found = false;
             while (getline(file, reading)) {
                 data = splitByComma(reading);
-            
                 if (stoi(data.front()) == id) {
-                    cout << "\n" << data.front() << endl;
-                    data.pop();
-                    cout << data.front() << endl;
-                    data.pop();
-                    cout << data.front() << endl;
+                    cout << setw(15) << left << "Lecturer ID: " << data.front(); data.pop();
+                    cout << setw(15) << left << "Lecturer Name: " << data.front(); data.pop();
+                    cout << setw(15) << left << "Subject Area: " << data.front() << endl;
+                    found = true;
                     break;
                 }
             }
+            if (!found) {
+                cout << "Lecturer record not found." << endl;
+            }
             break;
+        }
         case 2:
+            cout << "All Lecturer Records:" << endl;
             while (getline(file, reading)) {
                 data = splitByComma(reading);
-                cout << "\n" << data.front() << endl;
-                data.pop();
-                cout << data.front() << endl;
-                data.pop();
-                cout << data.front() << endl;
+                cout << setw(15) << left << "Lecturer ID: " << data.front(); data.pop();
+                cout << setw(15) << left << "Lecturer Name: " << data.front(); data.pop();
+                cout << setw(15) << left << "Subject Area: " << data.front() << endl;
             }
+            break;
+        default:
+            cout << "Invalid selection." << endl;
             break;
     }
 

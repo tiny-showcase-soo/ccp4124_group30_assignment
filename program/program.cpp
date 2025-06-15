@@ -13,170 +13,177 @@
 
 using namespace std;
 
-// Program::Program () {
-//     file.open("program.txt", ios::in | ios::out | ios::app);
-//     temp.open("program_temp.txt", ios::in | ios::out | ios::app);
-// }
-
-void Program::add () {
+void Program::add() {
     file.open("program.txt", ios::out | ios::app);
 
     srand(time(0));
     string name;
     int randomNumber = rand();
-    cout << "Please enter program name: ";
+
+    cout << "Enter program name: ";
     getline(cin, name);
     cout << endl;
+
     file << randomNumber << "," << name << endl;
 
-    cout << "Program Added!" << endl << endl;
+    cout << "Program record successfully added." << endl << endl;
     cout << setw(15) << left << "Program Name:" << name << endl;
     cout << setw(15) << left << "Program ID:" << randomNumber << endl << endl;
 
     file.close();
 }
 
-void Program::edit () {
+void Program::edit() {
     file.open("program.txt", ios::in);
     temp.open("program_temp.txt", ios::out | ios::app);
 
-    string id;
-    string name;
+    string id, name, found;
+    queue<string> extract;
+    int index = -1;
 
-    cout << "Please enter the program ID: ";
+    cout << "Enter the Program ID to edit: ";
     getline(cin, id);
 
-    cout << "Please insert new program name: ";
+    cout << "Enter the new program name: ";
     getline(cin, name);
 
     file.clear();
     file.seekg(0);
-    string found;
-    queue <string> extract;
-    int index;
+
     while (getline(file, found)) {
         extract = splitByComma(found);
         if (extract.front() == id) {
             index = file.tellg();
-            goto editGT;
+            break;
         }
     }
 
-    cout << "Program not found." << endl << endl;
-    return;
-
-    editGT:
-        file.seekg(0);
-        string replace;
-        while (getline(file, replace)) {
-            if (file.tellg() == index) {
-                temp << extract.front() << "," << name << endl;
-            } else {
-                temp << replace << endl;
-            }
-        }
-
+    if (index == -1) {
+        cout << "Program record not found." << endl << endl;
         file.close();
         temp.close();
+        return;
+    }
 
-        remove("program.txt");
-        rename("program_temp.txt", "program.txt");
-        remove("program_temp.txt");
+    file.clear();
+    file.seekg(0);
+    string replace;
+    while (getline(file, replace)) {
+        if (file.tellg() == index) {
+            temp << extract.front() << "," << name << endl;
+        } else {
+            temp << replace << endl;
+        }
+    }
 
-        cout << "Details successfully changed!" << endl << endl;
-        cout << setw(15) << left << "Program Name:" << name << endl;
-        cout << setw(15) << left << "Program ID:" << id << endl << endl;
+    file.close();
+    temp.close();
+
+    remove("program.txt");
+    rename("program_temp.txt", "program.txt");
+    remove("program_temp.txt");
+
+    cout << "Program record updated." << endl << endl;
+    cout << setw(15) << left << "Program Name:" << name << endl;
+    cout << setw(15) << left << "Program ID:" << id << endl << endl;
 }
 
-void Program::delete_program () {
+void Program::delete_program() {
     file.open("program.txt", ios::in);
     temp.open("program_temp.txt", ios::out | ios::app);
 
-    string id;
-    cout << "Please enter program ID: ";
+    string id, search;
+    queue<string> extract;
+    int index = -1;
+
+    cout << "Enter the Program ID to delete: ";
     getline(cin, id);
 
     file.clear();
     file.seekg(0);
-    queue <string> extract;
-    string search;
-    int index;
+
     while (getline(file, search)) {
         extract = splitByComma(search);
         if (extract.front() == id) {
             index = file.tellg();
-            goto deleteGT;
+            break;
         }
     }
 
-    cout << "Program not found" << endl << endl;
-    file.close();
-    temp.close();
-    return;
-
-    deleteGT:
-        file.seekg(0);
-        string replace;
-        while (getline(file, replace)) {
-            if (file.tellg() == index) {
-                continue;
-            } else {
-                temp << replace << endl;
-            }
-        }
-
+    if (index == -1) {
+        cout << "Program record not found." << endl << endl;
         file.close();
         temp.close();
+        return;
+    }
 
-        remove("program.txt");
-        rename("program_temp.txt", "program.txt");
+    file.clear();
+    file.seekg(0);
+    string replace;
+    while (getline(file, replace)) {
+        if (file.tellg() == index) {
+            continue;
+        } else {
+            temp << replace << endl;
+        }
+    }
 
-        cout << "Program successfully deleted!" << endl << endl;
+    file.close();
+    temp.close();
+
+    remove("program.txt");
+    rename("program_temp.txt", "program.txt");
+
+    cout << "Program record successfully deleted." << endl << endl;
 }
 
-void Program::display () {
+void Program::display() {
     file.open("program.txt", ios::in);
 
     int input;
-    cout << "Choose display method: " << endl;
-    cout << "1) Display by ID\n2) Display All" << endl;
+    cout << "Select display option:" << endl;
+    cout << "  1) Display by Program ID" << endl;
+    cout << "  2) Display All Programs" << endl;
+    cout << "Enter your choice (number): ";
     cin >> input;
     cin.ignore();
 
     file.clear();
     file.seekg(0);
-    string search;
-    queue <string> extract;
+    string search, id;
+    queue<string> extract;
 
-    string id;
     switch (input) {
-        case 1:
-            cout << "Please enter program ID: ";
+        case 1: {
+            cout << "Enter the Program ID to display: ";
             getline(cin, id);
 
+            bool found = false;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
-                    cout << "Program Found!" << endl << endl;
+                    cout << "Program record found." << endl << endl;
                     cout << setw(15) << left << "Program ID: " << extract.front() << endl;
                     cout << setw(15) << left << "Program Name: " << extract.back() << endl << endl;
-                    file.close();
-                    return;
+                    found = true;
+                    break;
                 }
-            }   
-            cout << "Program not found!" << endl;
+            }
+            if (!found) {
+                cout << "Program record not found." << endl;
+            }
             break;
-
+        }
         case 2:
+            cout << "All Program Records:" << endl;
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Program ID: " << extract.front() << endl;
                 cout << setw(15) << left << "Program Name: " << extract.back() << endl << endl;
             }
             break;
-        
         default:
-            cout << "Unable to extract data!" << endl << endl;
+            cout << "Invalid selection." << endl << endl;
             break;
     }
 

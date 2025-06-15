@@ -13,7 +13,7 @@
 
 using namespace std;
 
-void Student::add () {
+void Student::add() {
     file.open("student.txt", ios::out | ios::app);
     externalF1.open("faculty.txt", ios::in);
     externalF2.open("program.txt", ios::in);
@@ -24,230 +24,242 @@ void Student::add () {
     string faculty;
     string program;
 
-    int choice;
+    int choice, counter = 1;
     string extract;
-    queue <string> data;
+    queue<string> data;
+    vector<string> extracted1, extracted2;
 
-    int counter = 1;
-
-    vector <string> extracted1;
-    vector <string> extracted2;
-
-    cout << "Please enter student name: ";
+    cout << "Enter student name: ";
     getline(cin, name);
-    cout << "Please enter student age: ";
+    cout << "Enter student age: ";
     cin >> age;
     cin.ignore();
-    cout << "Please select a faculty: " << endl;
+
+    cout << "Select a faculty:" << endl;
     while (getline(externalF1, extract)) {
         data = splitByComma(extract);
         data.pop();
-        cout << counter << ") " << data.front() << endl;
+        cout << "  " << counter << ") " << data.front() << endl;
         extracted1.push_back(data.front());
         counter++;
     }
+    cout << "Enter your choice (number): ";
     cin >> choice;
     cin.ignore();
-    faculty = extracted1[choice-1];
-    cout << "Please select a program: " << endl;
+    faculty = extracted1[choice - 1];
+
+    cout << "Select a program:" << endl;
     counter = 1;
     while (getline(externalF2, extract)) {
         data = splitByComma(extract);
         data.pop();
-        cout << counter << ") " << data.front() << endl;
+        cout << "  " << counter << ") " << data.front() << endl;
         extracted2.push_back(data.front());
         counter++;
     }
+    cout << "Enter your choice (number): ";
     cin >> choice;
     cin.ignore();
-    program = extracted2[choice-1];
-    
+    program = extracted2[choice - 1];
+
     file << id << "," << name << "," << age << "," << faculty << "," << program << endl;
 
     file.close();
     externalF1.close();
     externalF2.close();
 
-    cout << "Student added" << endl;
+    cout << "Student record successfully added." << endl;
 }
 
-void Student::edit () {
+void Student::edit() {
     file.open("student.txt", ios::in);
     externalF1.open("faculty.txt", ios::in);
     externalF2.open("program.txt", ios::in);
     temp.open("temp.txt", ios::out);
 
-    int id;
-    string name;
+    int id, index = -1, choice, counter = 1;
+    string name, faculty, program, extract;
     int age;
-    string faculty;
-    string program;
+    queue<string> data;
+    vector<string> extracted1, extracted2;
 
-    int index;
-    int choice;
-    int counter = 1;
-    auto change = 0;
-    vector <string> extracted1;
-    vector <string> extracted2;
-    string extract;
-    queue <string> data;
-
-    cout << "Please enter the student ID: ";
+    cout << "Enter the Student ID to edit: ";
     cin >> id;
     cin.ignore();
-    
+
+    // Find the student and remember its position
     while (getline(file, extract)) {
         data = splitByComma(extract);
         if (stoi(data.front()) == id) {
             index = file.tellg();
-            goto found;
+            break;
         }
     }
-    cout << "Student not found" << endl;
-    return;
+    if (index == -1) {
+        cout << "Student record not found." << endl;
+        file.close();
+        externalF1.close();
+        externalF2.close();
+        temp.close();
+        return;
+    }
 
-    found:
+    cout << "Select the field to edit:" << endl;
+    cout << "  1) Student Name" << endl;
+    cout << "  2) Student Age" << endl;
+    cout << "  3) Student Faculty" << endl;
+    cout << "  4) Student Program" << endl;
+    cout << "Enter your choice (number): ";
+    cin >> choice;
+    cin.ignore();
 
-        cout << "Please select which data to change: " << endl;
-        cout << "1) Change student name\n2) Change student age\n3) Change student's faculty\n4) Change student's program" << endl;
-        cin >> choice;
+    file.clear();
+    file.seekg(0);
 
-        file.seekg(0);
-        switch (choice) {
-            case 1:
-                cout << "Please enter new student name: ";
-                cin >> change;
-                cin.ignore();
-                while (getline(file, extract)) {
-                    if (file.tellg() != index) {
-                        temp << extract << endl;
-                    } else if (file.tellg() == index) {
-                        data = splitByComma(extract);
-                        data.pop();
-                        name = to_string(change);
-                        data.pop();
-                        age = stoi(data.front());
-                        data.pop();
-                        faculty = data.front();
-                        data.pop();
-                        program = data.front();
-                        data.pop();
-
-                        temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
-                    }
-                }
-                break;
-            case 2:
-                cout << "Please enter new student age: ";
-                cin >> change;
-                cin.ignore();
-                while (getline(file, extract)) {
-                    if (file.tellg() != index) {
-                        temp << extract << endl;
-                    } else if (file.tellg() == index) {
-                        data = splitByComma(extract);
-                        data.pop();
-                        name = data.front();
-                        data.pop();
-                        age = change;
-                        data.pop();
-                        faculty = data.front();
-                        data.pop();
-                        program = data.front();
-                        data.pop();
-
-                        temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
-                    }
-                }
-                break;
-            case 3:
-                cout << "Please select a new faculty: ";
-                while (getline(externalF1, extract)) {
+    switch (choice) {
+        case 1: {
+            string new_name;
+            cout << "Enter the new student name: ";
+            getline(cin, new_name);
+            while (getline(file, extract)) {
+                if (file.tellg() != index) {
+                    temp << extract << endl;
+                } else {
                     data = splitByComma(extract);
                     data.pop();
-                    cout << counter << ") " << data.front() << endl;
-                    extracted1.push_back(data.front());
-                    counter++;
-                }
-                cin >> change;
-                cin.ignore();
-                while (getline(file, extract)) {
-                    if (file.tellg() != index) {
-                        temp << extract << endl;
-                    } else if (file.tellg() == index) {
-                        data = splitByComma(extract);
-                        data.pop();
-                        name = data.front();
-                        data.pop();
-                        age = stoi(data.front());
-                        data.pop();
-                        faculty = extracted1[choice-1];
-                        data.pop();
-                        program = data.front();
-                        data.pop();
-
-                        temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
-                    }
-                }
-                break;
-            case 4:
-                counter = 1;
-                cout << "Please select a new program: ";
-                while (getline(externalF2, extract)) {
-                    data = splitByComma(extract);
+                    name = new_name;
                     data.pop();
-                    cout << counter << ") " << data.front() << endl;
-                    extracted2.push_back(data.front());
-                    counter++;
+                    age = stoi(data.front());
+                    data.pop();
+                    faculty = data.front();
+                    data.pop();
+                    program = data.front();
+                    data.pop();
+                    temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
                 }
-                cin >> change;
-                cin.ignore();
-                while (getline(file, extract)) {
-                    if (file.tellg() != index) {
-                        temp << extract << endl;
-                    } else if (file.tellg() == index) {
-                        data = splitByComma(extract);
-                        data.pop();
-                        name = data.front();
-                        data.pop();
-                        age = stoi(data.front());
-                        data.pop();
-                        faculty = data.front();
-                        data.pop();
-                        program = extracted2[choice-1];
-                        data.pop();
-
-                        temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
-                    }
-                }
-                break;
-            default:
-                cout << "Invalid input" << endl;
-                file.close();
-                externalF1.close();
-                externalF2.close();
-                temp.close();
-                return;
+            }
+            break;
         }
+        case 2: {
+            int new_age;
+            cout << "Enter the new student age: ";
+            cin >> new_age;
+            cin.ignore();
+            while (getline(file, extract)) {
+                if (file.tellg() != index) {
+                    temp << extract << endl;
+                } else {
+                    data = splitByComma(extract);
+                    data.pop();
+                    name = data.front();
+                    data.pop();
+                    age = new_age;
+                    data.pop();
+                    faculty = data.front();
+                    data.pop();
+                    program = data.front();
+                    data.pop();
+                    temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
+                }
+            }
+            break;
+        }
+        case 3: {
+            cout << "Select a new faculty:" << endl;
+            counter = 1;
+            while (getline(externalF1, extract)) {
+                data = splitByComma(extract);
+                data.pop();
+                cout << "  " << counter << ") " << data.front() << endl;
+                extracted1.push_back(data.front());
+                counter++;
+            }
+            int new_faculty_choice;
+            cout << "Enter your choice (number): ";
+            cin >> new_faculty_choice;
+            cin.ignore();
+            faculty = extracted1[new_faculty_choice - 1];
+            file.clear();
+            file.seekg(0);
+            while (getline(file, extract)) {
+                if (file.tellg() != index) {
+                    temp << extract << endl;
+                } else {
+                    data = splitByComma(extract);
+                    data.pop();
+                    name = data.front();
+                    data.pop();
+                    age = stoi(data.front());
+                    data.pop();
+                    data.pop(); // skip old faculty
+                    program = data.front();
+                    data.pop();
+                    temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
+                }
+            }
+            break;
+        }
+        case 4: {
+            cout << "Select a new program:" << endl;
+            counter = 1;
+            while (getline(externalF2, extract)) {
+                data = splitByComma(extract);
+                data.pop();
+                cout << "  " << counter << ") " << data.front() << endl;
+                extracted2.push_back(data.front());
+                counter++;
+            }
+            int new_program_choice;
+            cout << "Enter your choice (number): ";
+            cin >> new_program_choice;
+            cin.ignore();
+            program = extracted2[new_program_choice - 1];
+            file.clear();
+            file.seekg(0);
+            while (getline(file, extract)) {
+                if (file.tellg() != index) {
+                    temp << extract << endl;
+                } else {
+                    data = splitByComma(extract);
+                    data.pop();
+                    name = data.front();
+                    data.pop();
+                    age = stoi(data.front());
+                    data.pop();
+                    faculty = data.front();
+                    data.pop();
+                    data.pop(); // skip old program
+                    temp << id << "," << name << "," << age << "," << faculty << "," << program << endl;
+                }
+            }
+            break;
+        }
+        default:
+            cout << "Invalid selection. Operation cancelled." << endl;
+            file.close();
+            externalF1.close();
+            externalF2.close();
+            temp.close();
+            return;
+    }
 
     file.close();
     externalF1.close();
     externalF2.close();
     temp.close();
 
-    cout << "Student edited" << endl;
+    cout << "Student record updated." << endl;
 }
 
-void Student::delete_student () {
+void Student::delete_student() {
     file.open("student.txt", ios::in);
     temp.open("temp.txt", ios::out);
 
     int id;
-
     string extract;
-    queue <string> data;
+    queue<string> data;
 
-    cout << "Please enter the student ID: ";
+    cout << "Enter the Student ID to delete: ";
     cin >> id;
     cin.ignore();
 
@@ -265,64 +277,61 @@ void Student::delete_student () {
     remove("student.txt");
     rename("temp.txt", "student.txt");
 
-    cout << "Student deleted" << endl;
+    cout << "Student record successfully deleted." << endl;
 }
 
-void Student::display () {
+void Student::display() {
     file.open("student.txt", ios::in);
 
     int id, choice;
-
     string extract;
-    queue <string> data;
+    queue<string> data;
 
-    cout << "Please select a method to dislay student data: " << endl;
-    cout << "1) Display by ID\n2) Display All" << endl;
+    cout << "Select display option:" << endl;
+    cout << "  1) Display by Student ID" << endl;
+    cout << "  2) Display All Students" << endl;
+    cout << "Enter your choice (number): ";
     cin >> choice;
     cin.ignore();
 
     switch (choice) {
-        case 1:
-            cout << "Please enter the student ID: ";
+        case 1: {
+            cout << "Enter the Student ID to display: ";
             cin >> id;
             cin.ignore();
 
+            bool found = false;
             while (getline(file, extract)) {
                 data = splitByComma(extract);
                 if (stoi(data.front()) == id) {
-                    cout << setw(15) << left << "Student ID: " << data.front() << endl;
-                    data.pop();
-                    cout << setw(15) << left << "Student Name: " << data.front() << endl;
-                    data.pop();
-                    cout << setw(15) << left << "Student Age: " << data.front() << endl;
-                    data.pop();
-                    cout << setw(15) << left << "Student Faculty: " << data.front() << endl;
-                    data.pop();
-                    cout << setw(15) << left << "Student Program: " << data.front() << endl;
-                    data.pop();
+                    cout << setw(15) << left << "Student ID: " << data.front() << endl; data.pop();
+                    cout << setw(15) << left << "Student Name: " << data.front() << endl; data.pop();
+                    cout << setw(15) << left << "Student Age: " << data.front() << endl; data.pop();
+                    cout << setw(15) << left << "Student Faculty: " << data.front() << endl; data.pop();
+                    cout << setw(15) << left << "Student Program: " << data.front() << endl; data.pop();
+                    found = true;
                     break;
                 }
             }
+            if (!found) {
+                cout << "Student record not found." << endl;
+            }
             break;
+        }
         case 2:
+            cout << "All Student Records:" << endl;
             while (getline(file, extract)) {
                 data = splitByComma(extract);
-                cout << setw(15) << left << "Student ID: " << data.front() << endl;
-                data.pop();
-                cout << setw(15) << left << "Student Name: " << data.front() << endl;
-                data.pop();
-                cout << setw(15) << left << "Student Age: " << data.front() << endl;
-                data.pop();
-                cout << setw(15) << left << "Student Faculty: " << data.front() << endl;
-                data.pop();
-                cout << setw(15) << left << "Student Program: " << data.front() << endl;
-                data.pop();
+                cout << setw(15) << left << "Student ID: " << data.front() << endl; data.pop();
+                cout << setw(15) << left << "Student Name: " << data.front() << endl; data.pop();
+                cout << setw(15) << left << "Student Age: " << data.front() << endl; data.pop();
+                cout << setw(15) << left << "Student Faculty: " << data.front() << endl; data.pop();
+                cout << setw(15) << left << "Student Program: " << data.front() << endl; data.pop();
             }
             break;
         default:
-            cout << "Invalid input" << endl;
-            file.close();
-            return;
+            cout << "Invalid selection." << endl;
+            break;
     }
 
     file.close();
