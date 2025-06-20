@@ -13,6 +13,15 @@
 
 using namespace std;
 
+/*
+    Adds a new faculty record to the system.
+    - Prompts the user to enter the faculty name.
+    - Displays available lecturers for selection as Dean.
+    - Ensures at least one lecturer exists before proceeding.
+    - Generates a random ID for the faculty.
+    - Writes the faculty record to "faculty.txt" in CSV format.
+    - Confirms successful addition to the user.
+*/
 void Faculty::add() {
     file.open("faculty.txt", ios::out | ios::app);
     externalF.open("lecturer.txt", ios::in);
@@ -27,6 +36,7 @@ void Faculty::add() {
     cout << "Enter faculty name: ";
     getline(cin, name);
 
+    // Display available lecturers for selection as Dean
     cout << "Select the Dean for this faculty:" << endl;
     while (getline(externalF, extract)) {
         data = splitByComma(extract);
@@ -36,6 +46,7 @@ void Faculty::add() {
         count++;
     }
 
+    // Check if any lecturers exist
     if (data2.empty()) {
         cout << "No lecturers available to assign as Dean." << endl;
         file.close();
@@ -63,6 +74,14 @@ void Faculty::add() {
     cout << "Faculty record successfully added." << endl;
 }
 
+/*
+    Edits an existing faculty record.
+    - Prompts the user for the Faculty ID to edit.
+    - Searches for the faculty in "faculty.txt".
+    - If found, allows editing of faculty name or Dean.
+    - Updates the record and rewrites the file.
+    - If not found, notifies the user.
+*/
 void Faculty::edit() {
     file.open("faculty.txt", ios::in);
     temp.open("temp.txt", ios::out | ios::app);
@@ -110,6 +129,7 @@ void Faculty::edit() {
 
     switch (choice) {
         case 1:
+            // Edit faculty name
             cout << "Enter the new faculty name: ";
             getline(cin, change);
             while (getline(file, extract2)) {
@@ -122,6 +142,7 @@ void Faculty::edit() {
             }
             break;
         case 2:
+            // Edit Dean
             cout << "Select the new Dean from the list below:" << endl;
             while (getline(externalF, extract2)) {
                 data = splitByComma(extract2);
@@ -161,12 +182,20 @@ void Faculty::edit() {
     temp.close();
     externalF.close();
 
+    // Replace the original file with the updated temp file
     remove("faculty.txt");
     rename("temp.txt", "faculty.txt");
 
     cout << "Faculty record updated." << endl;
 }
 
+/*
+    Deletes a faculty record from the system.
+    - Prompts the user for the Faculty ID to delete.
+    - Searches for the faculty in "faculty.txt".
+    - If found, removes the record and rewrites the file.
+    - Confirms successful deletion to the user.
+*/
 void Faculty::delete_faculty() {
     file.open("faculty.txt", ios::in);
     temp.open("temp.txt", ios::out | ios::app);
@@ -179,6 +208,7 @@ void Faculty::delete_faculty() {
     string extract;
     queue<string> data;
     bool found = false;
+    // Copy all records except the one to be deleted
     while (getline(file, extract)) {
         data = splitByComma(extract);
         if (stoi(data.front()) != id) {
@@ -191,6 +221,7 @@ void Faculty::delete_faculty() {
     file.close();
     temp.close();
 
+    // Replace the original file with the updated temp file
     remove("faculty.txt");
     rename("temp.txt", "faculty.txt");
 
@@ -200,6 +231,12 @@ void Faculty::delete_faculty() {
         cout << "Faculty record not found." << endl;
 }
 
+/*
+    Displays faculty records.
+    - Allows the user to display a faculty by ID or display all faculties.
+    - For display by ID: prompts for the ID, searches, and displays details if found.
+    - For display all: lists all faculty records, or notifies if none exist.
+*/
 void Faculty::display() {
     file.open("faculty.txt", ios::in);
 
@@ -216,6 +253,7 @@ void Faculty::display() {
 
     switch (choice) {
         case 1: {
+            // Display a faculty by ID
             cout << "Enter the Faculty ID to display: ";
             cin >> id;
             cin.ignore();
@@ -237,6 +275,7 @@ void Faculty::display() {
             break;
         }
         case 2: {
+            // Display all faculty records
             cout << "All Faculty Records:" << endl;
             bool hasData = false;
             while (getline(file, extract)) {

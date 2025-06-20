@@ -13,6 +13,13 @@
 
 using namespace std;
 
+/*
+    Adds a new programme record to the system.
+    - Prompts the user to enter the programme name.
+    - Generates a random ID for the programme.
+    - Writes the programme ID and name to the "program.txt" file.
+    - Confirms successful addition to the user.
+*/
 void Program::add() {
     file.open("program.txt", ios::out | ios::app);
 
@@ -24,8 +31,10 @@ void Program::add() {
     getline(cin, name);
     cout << endl;
 
+    // Write the new programme record to the file in CSV format
     file << randomNumber << "," << name << endl;
 
+    // Display confirmation and details to the user
     cout << "Program record successfully added." << endl << endl;
     cout << setw(15) << left << "Program Name:" << name << endl;
     cout << setw(15) << left << "Program ID:" << randomNumber << endl << endl;
@@ -33,6 +42,14 @@ void Program::add() {
     file.close();
 }
 
+/*
+    Edits an existing programme record.
+    - Prompts the user for the Programme ID to edit.
+    - Prompts for the new programme name.
+    - Searches for the programme in "program.txt".
+    - If found, updates the name and rewrites the file.
+    - If not found, notifies the user.
+*/
 void Program::edit() {
     file.open("program.txt", ios::in);
     temp.open("program_temp.txt", ios::out | ios::app);
@@ -50,6 +67,7 @@ void Program::edit() {
     file.clear();
     file.seekg(0);
 
+    // Search for the programme record and remember its position
     while (getline(file, found)) {
         extract = splitByComma(found);
         if (extract.front() == id) {
@@ -68,6 +86,7 @@ void Program::edit() {
     file.clear();
     file.seekg(0);
     string replace;
+    // Rewrite all records, updating the matching one
     while (getline(file, replace)) {
         if (file.tellg() == index) {
             temp << extract.front() << "," << name << endl;
@@ -79,6 +98,7 @@ void Program::edit() {
     file.close();
     temp.close();
 
+    // Replace the original file with the updated temp file
     remove("program.txt");
     rename("program_temp.txt", "program.txt");
     remove("program_temp.txt");
@@ -88,6 +108,13 @@ void Program::edit() {
     cout << setw(15) << left << "Program ID:" << id << endl << endl;
 }
 
+/*
+    Deletes a programme record from the system.
+    - Prompts the user for the Programme ID to delete.
+    - Searches for the programme in "program.txt".
+    - If found, removes the record and rewrites the file.
+    - If not found, notifies the user.
+*/
 void Program::delete_program() {
     file.open("program.txt", ios::in);
     temp.open("program_temp.txt", ios::out | ios::app);
@@ -102,6 +129,7 @@ void Program::delete_program() {
     file.clear();
     file.seekg(0);
 
+    // Search for the programme record and remember its position
     while (getline(file, search)) {
         extract = splitByComma(search);
         if (extract.front() == id) {
@@ -120,6 +148,7 @@ void Program::delete_program() {
     file.clear();
     file.seekg(0);
     string replace;
+    // Rewrite all records except the one to be deleted
     while (getline(file, replace)) {
         if (file.tellg() == index) {
             continue;
@@ -131,12 +160,19 @@ void Program::delete_program() {
     file.close();
     temp.close();
 
+    // Replace the original file with the updated temp file
     remove("program.txt");
     rename("program_temp.txt", "program.txt");
 
     cout << "Program record successfully deleted." << endl << endl;
 }
 
+/*
+    Displays programme records.
+    - Allows the user to display a programme by ID or display all programmes.
+    - For display by ID: prompts for the ID, searches, and displays details if found.
+    - For display all: lists all programme records, or notifies if none exist.
+*/
 void Program::display() {
     file.open("program.txt", ios::in);
 
@@ -155,6 +191,7 @@ void Program::display() {
 
     switch (input) {
         case 1: {
+            // Display a programme by ID
             cout << "Enter the Program ID to display: ";
             getline(cin, id);
 
@@ -175,6 +212,7 @@ void Program::display() {
             break;
         }
         case 2: {
+            // Display all programme records
             cout << "All Program Records:" << endl;
             bool hasData = false;
             while (getline(file, search)) {

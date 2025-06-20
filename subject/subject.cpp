@@ -13,6 +13,13 @@
 
 using namespace std;
 
+/*
+    Adds a new subject record to the system.
+    - Prompts the user to enter the subject name.
+    - Generates a random ID for the subject.
+    - Writes the subject ID and name to the "subject.txt" file.
+    - Confirms successful addition to the user.
+*/
 void Subject::add() {
     file.open("subject.txt", ios::out | ios::app);
 
@@ -23,8 +30,10 @@ void Subject::add() {
     getline(cin, name);
     cout << endl;
 
+    // Write the new subject record to the file in CSV format
     file << randomNumber << "," << name << endl;
 
+    // Display confirmation and details to the user
     cout << "Subject record successfully added." << endl << endl;
     cout << setw(15) << left << "Subject Name:" << name << endl;
     cout << setw(15) << left << "Subject ID:" << randomNumber << endl << endl;
@@ -32,6 +41,14 @@ void Subject::add() {
     file.close();
 }
 
+/*
+    Edits an existing subject record.
+    - Prompts the user for the subject ID to edit.
+    - Prompts for the new subject name.
+    - Searches for the subject in "subject.txt".
+    - If found, updates the name and rewrites the file.
+    - If not found, notifies the user.
+*/
 void Subject::edit() {
     file.open("subject.txt", ios::in);
     temp.open("subject_temp.txt", ios::out | ios::app);
@@ -49,12 +66,15 @@ void Subject::edit() {
     file.clear();
     file.seekg(0);
 
+    // Read each record and update the matching subject
     while (getline(file, search)) {
         extract = splitByComma(search);
         if (extract.front() == id) {
+            // Write the updated record to the temp file
             temp << extract.front() << "," << name << endl;
             found = true;
         } else {
+            // Write unchanged records to the temp file
             temp << search << endl;
         }
     }
@@ -63,6 +83,7 @@ void Subject::edit() {
     temp.close();
 
     if (found) {
+        // Replace the original file with the updated temp file
         remove("subject.txt");
         rename("subject_temp.txt", "subject.txt");
         remove("subject_temp.txt");
@@ -71,11 +92,19 @@ void Subject::edit() {
         cout << setw(15) << left << "Subject Name:" << name << endl;
         cout << setw(15) << left << "Subject ID:" << id << endl << endl;
     } else {
+        // Clean up temp file and notify user if not found
         remove("subject_temp.txt");
         cout << "Subject record not found." << endl << endl;
     }
 }
 
+/*
+    Deletes a subject record from the system.
+    - Prompts the user for the subject ID to delete.
+    - Searches for the subject in "subject.txt".
+    - If found, removes the record and rewrites the file.
+    - If not found, notifies the user.
+*/
 void Subject::delete_subject() {
     file.open("subject.txt", ios::in);
     temp.open("subject_temp.txt", ios::out | ios::app);
@@ -90,11 +119,12 @@ void Subject::delete_subject() {
     file.clear();
     file.seekg(0);
 
+    // Copy all records except the one to be deleted
     while (getline(file, search)) {
         extract = splitByComma(search);
         if (extract.front() == id) {
             found = true;
-            continue;
+            continue; // Skip the record to be deleted
         }
         temp << search << endl;
     }
@@ -103,15 +133,23 @@ void Subject::delete_subject() {
     temp.close();
 
     if (found) {
+        // Replace the original file with the updated temp file
         remove("subject.txt");
         rename("subject_temp.txt", "subject.txt");
         cout << "Subject record successfully deleted." << endl << endl;
     } else {
+        // Clean up temp file and notify user if not found
         remove("subject_temp.txt");
         cout << "Subject record not found." << endl << endl;
     }
 }
 
+/*
+    Displays subject records.
+    - Allows the user to display a subject by ID or display all subjects.
+    - For display by ID: prompts for the ID, searches, and displays details if found.
+    - For display all: lists all subject records, or notifies if none exist.
+*/
 void Subject::display() {
     file.open("subject.txt", ios::in);
 
@@ -134,6 +172,7 @@ void Subject::display() {
             getline(cin, id);
 
             bool found = false;
+            // Search for the subject by ID
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 if (extract.front() == id) {
@@ -152,6 +191,7 @@ void Subject::display() {
         case 2: {
             cout << "All Subject Records:" << endl;
             bool hasData = false;
+            // Display all subject records
             while (getline(file, search)) {
                 extract = splitByComma(search);
                 cout << setw(15) << left << "Subject ID: " << extract.front() << endl;

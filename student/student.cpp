@@ -13,6 +13,15 @@
 
 using namespace std;
 
+/*
+    Adds a new student record to the system.
+    - Prompts the user to enter the student's name and age.
+    - Displays available faculties and programmes for selection.
+    - Ensures at least one faculty and one programme exist before proceeding.
+    - Generates a random ID for the student.
+    - Writes the student record to "student.txt" in CSV format.
+    - Confirms successful addition to the user.
+*/
 void Student::add() {
     file.open("student.txt", ios::out | ios::app);
     externalF1.open("faculty.txt", ios::in);
@@ -33,6 +42,7 @@ void Student::add() {
     cin >> age;
     cin.ignore();
 
+    // Display available faculties for selection
     cout << "Select a faculty:" << endl;
     while (getline(externalF1, extract)) {
         data = splitByComma(extract);
@@ -42,6 +52,7 @@ void Student::add() {
         counter++;
     }
 
+    // Check if any faculties exist
     if (extracted1.empty()) {
         cout << "No faculties available to assign. Cannot add student." << endl;
         file.close();
@@ -55,6 +66,7 @@ void Student::add() {
     cin.ignore();
     faculty = extracted1[choice - 1];
 
+    // Display available programmes for selection
     cout << "Select a program:" << endl;
     counter = 1;
     while (getline(externalF2, extract)) {
@@ -65,6 +77,7 @@ void Student::add() {
         counter++;
     }
 
+    // Check if any programmes exist
     if (extracted2.empty()) {
         cout << "No programs available to assign. Cannot add student." << endl;
         file.close();
@@ -78,6 +91,7 @@ void Student::add() {
     cin.ignore();
     program = extracted2[choice - 1];
 
+    // Generate a random ID for the student and write the record to file
     id = rand(); // id is now inherited
     file << id << "," << name << "," << age << "," << faculty << "," << program << endl;
 
@@ -88,6 +102,14 @@ void Student::add() {
     cout << "Student record successfully added." << endl;
 }
 
+/*
+    Edits an existing student record.
+    - Prompts the user for the Student ID to edit.
+    - Searches for the student in "student.txt".
+    - If found, allows editing of name, age, faculty, or programme.
+    - Updates the record and rewrites the file.
+    - If not found, notifies the user.
+*/
 void Student::edit() {
     file.open("student.txt", ios::in);
     externalF1.open("faculty.txt", ios::in);
@@ -104,6 +126,7 @@ void Student::edit() {
     cin >> id;
     cin.ignore();
 
+    // Search for the student record and remember its position
     while (getline(file, extract)) {
         data = splitByComma(extract);
         if (stoi(data.front()) == id) {
@@ -134,6 +157,7 @@ void Student::edit() {
 
     switch (choice) {
         case 1: {
+            // Edit student name
             string new_name;
             cout << "Enter the new student name: ";
             getline(cin, new_name);
@@ -157,6 +181,7 @@ void Student::edit() {
             break;
         }
         case 2: {
+            // Edit student age
             int new_age;
             cout << "Enter the new student age: ";
             cin >> new_age;
@@ -181,6 +206,7 @@ void Student::edit() {
             break;
         }
         case 3: {
+            // Edit student faculty
             cout << "Select a new faculty:" << endl;
             counter = 1;
             while (getline(externalF1, extract)) {
@@ -216,6 +242,7 @@ void Student::edit() {
             break;
         }
         case 4: {
+            // Edit student programme
             cout << "Select a new program:" << endl;
             counter = 1;
             while (getline(externalF2, extract)) {
@@ -264,12 +291,20 @@ void Student::edit() {
     externalF2.close();
     temp.close();
 
+    // Replace the original file with the updated temp file
     remove("student.txt");
     rename("temp.txt", "student.txt");
 
     cout << "Student record updated." << endl;
 }
 
+/*
+    Deletes a student record from the system.
+    - Prompts the user for the Student ID to delete.
+    - Searches for the student in "student.txt".
+    - If found, removes the record and rewrites the file.
+    - Confirms successful deletion to the user.
+*/
 void Student::delete_student() {
     file.open("student.txt", ios::in);
     temp.open("temp.txt", ios::out);
@@ -282,6 +317,7 @@ void Student::delete_student() {
     cin >> id;
     cin.ignore();
 
+    // Copy all records except the one to be deleted
     while (getline(file, extract)) {
         data = splitByComma(extract);
         if (stoi(data.front()) == id) {
@@ -293,12 +329,19 @@ void Student::delete_student() {
     file.close();
     temp.close();
 
+    // Replace the original file with the updated temp file
     remove("student.txt");
     rename("temp.txt", "student.txt");
 
     cout << "Student record successfully deleted." << endl;
 }
 
+/*
+    Displays student records.
+    - Allows the user to display a student by ID or display all students.
+    - For display by ID: prompts for the ID, searches, and displays details if found.
+    - For display all: lists all student records, or notifies if none exist.
+*/
 void Student::display() {
     file.open("student.txt", ios::in);
 
@@ -315,6 +358,7 @@ void Student::display() {
 
     switch (choice) {
         case 1: {
+            // Display a student by ID
             cout << "Enter the Student ID to display: ";
             cin >> id;
             cin.ignore();
@@ -340,6 +384,7 @@ void Student::display() {
             break;
         }
         case 2: {
+            // Display all student records
             cout << "All Student Records:" << endl;
             bool hasData = false;
             while (getline(file, extract)) {

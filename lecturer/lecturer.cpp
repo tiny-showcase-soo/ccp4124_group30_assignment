@@ -13,6 +13,15 @@
 
 using namespace std;
 
+/*
+    Adds a new lecturer record to the system.
+    - Prompts the user to enter the lecturer's name.
+    - Displays available subjects for selection.
+    - Ensures at least one subject exists before proceeding.
+    - Generates a random ID for the lecturer.
+    - Writes the lecturer record to "lecturer.txt" in CSV format.
+    - Confirms successful addition to the user.
+*/
 void Lecturer::add() {
     file.open("lecturer.txt", ios::out | ios::app);
     externalF.open("subject.txt", ios::in);
@@ -27,6 +36,7 @@ void Lecturer::add() {
     cout << "Enter lecturer name: ";
     getline(cin, name); // name is now inherited
 
+    // Display available subjects for selection
     cout << "Select the lecturer's subject area:" << endl;
     while (getline(externalF, extract)) {
         data = splitByComma(extract);
@@ -35,6 +45,7 @@ void Lecturer::add() {
         counter++;
     }
 
+    // Check if any subjects exist
     if (storeSubject.empty()) {
         cout << "No subjects available to assign." << endl;
         file.close();
@@ -47,6 +58,7 @@ void Lecturer::add() {
     cin.ignore();
     subject = storeSubject[choice - 1];
 
+    // Generate a random ID for the lecturer and write the record to file
     id = randomNumber; // id is now inherited
     file << id << "," << name << "," << subject << endl;
     cout << "Lecturer record successfully added." << endl;
@@ -55,6 +67,14 @@ void Lecturer::add() {
     externalF.close();
 }
 
+/*
+    Edits an existing lecturer record.
+    - Prompts the user for the Lecturer ID to edit.
+    - Searches for the lecturer in "lecturer.txt".
+    - If found, allows editing of name or subject area.
+    - Updates the record and rewrites the file.
+    - If not found, notifies the user.
+*/
 void Lecturer::edit() {
     file.open("lecturer.txt", ios::in);
     temp.open("temp.txt", ios::out);
@@ -69,6 +89,7 @@ void Lecturer::edit() {
     queue<string> data;
     bool found = false;
 
+    // Search for the lecturer record and process editing
     while (getline(file, extract)) {
         data = splitByComma(extract);
         int current_id = stoi(data.front());
@@ -87,11 +108,13 @@ void Lecturer::edit() {
             cin.ignore();
 
             if (choice1 == 1) {
+                // Edit lecturer name
                 string new_name;
                 cout << "Enter the new lecturer name: ";
                 getline(cin, new_name);
                 temp << id << "," << new_name << "," << subject << endl;
             } else if (choice1 == 2) {
+                // Edit subject area
                 string extract2;
                 queue<string> data2;
                 int count = 1, choice2;
@@ -114,6 +137,7 @@ void Lecturer::edit() {
             }
             found = true;
         } else {
+            // Write unchanged records to the temp file
             temp << current_id << "," << name << "," << subject << endl;
         }
     }
@@ -128,10 +152,18 @@ void Lecturer::edit() {
     temp.close();
     externalF.close();
 
+    // Replace the original file with the updated temp file
     remove("lecturer.txt");
     rename("temp.txt", "lecturer.txt");
 }
 
+/*
+    Deletes a lecturer record from the system.
+    - Prompts the user for the Lecturer ID to delete.
+    - Searches for the lecturer in "lecturer.txt".
+    - If found, removes the record and rewrites the file.
+    - Confirms successful deletion to the user.
+*/
 void Lecturer::delete_lecturer() {
     file.open("lecturer.txt", ios::in);
     temp.open("temp.txt", ios::out);
@@ -145,6 +177,7 @@ void Lecturer::delete_lecturer() {
     queue<string> data;
     bool found = false;
 
+    // Copy all records except the one to be deleted
     while (getline(file, extract)) {
         data = splitByComma(extract);
         if (stoi(data.front()) == id) {
@@ -157,6 +190,7 @@ void Lecturer::delete_lecturer() {
     file.close();
     temp.close();
 
+    // Replace the original file with the updated temp file
     remove("lecturer.txt");
     rename("temp.txt", "lecturer.txt");
 
@@ -166,6 +200,12 @@ void Lecturer::delete_lecturer() {
         cout << "Lecturer record not found." << endl;
 }
 
+/*
+    Displays lecturer records.
+    - Allows the user to display a lecturer by ID or display all lecturers.
+    - For display by ID: prompts for the ID, searches, and displays details if found.
+    - For display all: lists all lecturer records, or notifies if none exist.
+*/
 void Lecturer::display() {
     file.open("lecturer.txt", ios::in);
 
@@ -182,6 +222,7 @@ void Lecturer::display() {
 
     switch (choice) {
         case 1: {
+            // Display a lecturer by ID
             cout << "Enter the Lecturer ID to display: ";
             cin >> id;
             cin.ignore();
@@ -202,6 +243,7 @@ void Lecturer::display() {
             break;
         }
         case 2: {
+            // Display all lecturer records
             cout << "All Lecturer Records:" << endl;
             bool hasData = false;
             while (getline(file, reading)) {

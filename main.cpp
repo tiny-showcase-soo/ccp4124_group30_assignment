@@ -8,7 +8,16 @@
 
 using namespace std;
 
+/*
+    Main entry point for the university management system.
+    - Dynamically allocates objects for Program, Subject, Lecturer, Faculty, and Student.
+    - Presents a menu-driven interface for the user to manage each entity.
+    - Allows the user to add, edit, delete, and display records for each entity.
+    - Ensures proper input validation and user feedback for invalid selections.
+    - Cleans up dynamically allocated memory before exiting.
+*/
 int main() {
+    // Dynamically allocate objects for each entity
     Program* program = new Program();
     Subject* subject = new Subject();
     Lecturer* lecturer = new Lecturer();
@@ -19,6 +28,7 @@ int main() {
     int main_choice = 0;
     int sub_choice = 0;
 
+    // Main menu loop
     while (main_choice != 6) {
         cout << "Please select a configuration option:" << endl;
         cout << "  1) Program" << endl;
@@ -35,6 +45,7 @@ int main() {
             break;
         }
 
+        // Set the display name for the selected entity
         switch (main_choice) {
             case 1: nameDisplay = "programs"; break;
             case 2: nameDisplay = "subjects"; break;
@@ -44,11 +55,13 @@ int main() {
             default: nameDisplay.clear(); break;
         }
 
+        // Handle invalid main menu selection
         if (nameDisplay.empty()) {
             cout << "Invalid selection. Please try again." << endl << endl;
             continue;
         }
 
+        // Sub-menu for actions on the selected entity
         cout << "Select an action for " << nameDisplay << ":" << endl;
         cout << "  1) Add" << endl;
         cout << "  2) Edit" << endl;
@@ -59,6 +72,7 @@ int main() {
         cout << endl;
         cin.ignore();
 
+        // Call the appropriate method based on user selection
         if (main_choice == 1) {
             if (sub_choice == 1) program->add();
             else if (sub_choice == 2) program->edit();
@@ -94,6 +108,7 @@ int main() {
 
     cout << "Thank you for using the application." << endl << endl;
 
+    // Clean up dynamically allocated memory
     delete program;
     delete subject;
     delete lecturer;
