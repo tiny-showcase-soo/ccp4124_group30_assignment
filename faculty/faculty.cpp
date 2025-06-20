@@ -224,9 +224,9 @@ void Faculty::display() {
             while (getline(file, extract)) {
                 data = splitByComma(extract);
                 if (stoi(data.front()) == id) {
-                    cout << setw(15) << left << "Faculty ID: " << data.front(); data.pop();
-                    cout << setw(15) << left << "Faculty Name: " << data.front(); data.pop();
-                    cout << setw(15) << left << "Dean: " << data.front() << endl;
+                    cout << setw(13) << left << "Faculty ID: " << setw(15) << left << data.front(); data.pop();
+                    cout << setw(15) << left << "Faculty Name: " << setw(40) << left << data.front(); data.pop();
+                    cout << setw(7) << left << "Dean: " << setw(25) << left << data.front() << endl;
                     found = true;
                     break;
                 }
@@ -241,9 +241,9 @@ void Faculty::display() {
             bool hasData = false;
             while (getline(file, extract)) {
                 data = splitByComma(extract);
-                cout << setw(15) << left << "Faculty ID: " << data.front(); data.pop();
-                cout << setw(15) << left << "Faculty Name: " << data.front(); data.pop();
-                cout << setw(15) << left << "Dean: " << data.front() << endl;
+                cout << setw(13) << left << "Faculty ID: " << setw(15) << left << data.front(); data.pop();
+                cout << setw(15) << left << "Faculty Name: " << setw(40) << left << data.front(); data.pop();
+                cout << setw(7) << left << "Dean: " << setw(25) << left << data.front() << endl;
                 hasData = true;
             }
             if (!hasData) {

@@ -264,6 +264,9 @@ void Student::edit() {
     externalF2.close();
     temp.close();
 
+    remove("student.txt");
+    rename("temp.txt", "student.txt");
+
     cout << "Student record updated." << endl;
 }
 
@@ -320,11 +323,13 @@ void Student::display() {
             while (getline(file, extract)) {
                 data = splitByComma(extract);
                 if (stoi(data.front()) == id) {
+                    cout << endl;
                     cout << setw(15) << left << "Student ID: " << data.front() << endl; data.pop();
                     cout << setw(15) << left << "Student Name: " << data.front() << endl; data.pop();
                     cout << setw(15) << left << "Student Age: " << data.front() << endl; data.pop();
                     cout << setw(15) << left << "Student Faculty: " << data.front() << endl; data.pop();
                     cout << setw(15) << left << "Student Program: " << data.front() << endl; data.pop();
+                    cout << endl;
                     found = true;
                     break;
                 }
@@ -339,11 +344,13 @@ void Student::display() {
             bool hasData = false;
             while (getline(file, extract)) {
                 data = splitByComma(extract);
+                cout << endl;
                 cout << setw(15) << left << "Student ID: " << data.front() << endl; data.pop();
                 cout << setw(15) << left << "Student Name: " << data.front() << endl; data.pop();
                 cout << setw(15) << left << "Student Age: " << data.front() << endl; data.pop();
                 cout << setw(15) << left << "Student Faculty: " << data.front() << endl; data.pop();
                 cout << setw(15) << left << "Student Program: " << data.front() << endl; data.pop();
+                cout << endl;
                 hasData = true;
             }
             if (!hasData) {

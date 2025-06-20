@@ -189,9 +189,9 @@ void Lecturer::display() {
             while (getline(file, reading)) {
                 data = splitByComma(reading);
                 if (stoi(data.front()) == id) {
-                    cout << setw(15) << left << "Lecturer ID: " << data.front(); data.pop();
-                    cout << setw(15) << left << "Lecturer Name: " << data.front(); data.pop();
-                    cout << setw(15) << left << "Subject Area: " << data.front() << endl;
+                    cout << setw(14) << left << "Lecturer ID: " << setw(7) << left << data.front(); data.pop();
+                    cout << setw(16) << left << "Lecturer Name: " << setw(30) << left << data.front(); data.pop();
+                    cout << setw(15) << left << "Subject Area: " << setw(35) << left << data.front() << endl;
                     found = true;
                     break;
                 }
@@ -206,9 +206,9 @@ void Lecturer::display() {
             bool hasData = false;
             while (getline(file, reading)) {
                 data = splitByComma(reading);
-                cout << setw(15) << left << "Lecturer ID: " << data.front(); data.pop();
-                cout << setw(15) << left << "Lecturer Name: " << data.front(); data.pop();
-                cout << setw(15) << left << "Subject Area: " << data.front() << endl;
+                cout << setw(14) << left << "Lecturer ID: " << setw(7) << left << data.front(); data.pop();
+                cout << setw(16) << left << "Lecturer Name: " << setw(30) << left << data.front(); data.pop();
+                cout << setw(15) << left << "Subject Area: " << setw(35) << left << data.front() << endl;
                 hasData = true;
             }
             if (!hasData) {
