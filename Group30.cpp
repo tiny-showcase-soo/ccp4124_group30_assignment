@@ -115,7 +115,9 @@ int main() {
     delete faculty;
     delete student;
 
+#ifndef __EMSCRIPTEN__
     system("pause");
+#endif
     return 0;
 }
 

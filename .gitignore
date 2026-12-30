@@ -1,2 +1,5 @@
 *.txt
 *.exe
+emsdk/
+dist/
+emscripten-pty.js

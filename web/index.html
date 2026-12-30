@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>University Management System</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="https://unpkg.com/@xterm/xterm/css/xterm.css" />
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #1e1e1e;
+      overflow: hidden;
+    }
+    #terminal {
+      position: absolute;
+      inset: 0;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    #terminal .xterm {
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script type="module">
+    import { Terminal } from "https://unpkg.com/@xterm/xterm/lib/xterm.mjs";
+    import { FitAddon } from "https://unpkg.com/@xterm/addon-fit/lib/addon-fit.mjs";
+    import { openpty } from "https://unpkg.com/xterm-pty/index.mjs";
+    import initEmscripten from "./Group30.mjs";
+
+    const term = new Terminal({
+      cursorBlink: true,
+      fontSize: 14,
+      fontFamily: "Menlo, Monaco, 'Courier New', monospace",
+      theme: { background: "#1e1e1e" },
+    });
+    const fit = new FitAddon();
+    term.loadAddon(fit);
+    term.open(document.getElementById("terminal"));
+    fit.fit();
+    term.focus();
+    window.__term = term;
+
+    const { master, slave } = openpty();
+    term.loadAddon(master);
+
+    window.addEventListener("resize", () => fit.fit());
+
+    try {
+      await initEmscripten({ pty: slave });
+    } catch (err) {
+      term.write(`\r\n\x1b[31mFailed to start: ${err}\x1b[0m\r\n`);
+      console.error(err);
+    }
+  </script>
+</body>
+</html>
